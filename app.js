@@ -238,7 +238,7 @@
           const view = ["calendar", "planner", "shopping"].includes(parsed.view)
             ? parsed.view
             : "calendar";
-          const selectedDate = isValidISO(parsed.selectedDate) ? parsed.selectedDate : today;
+          let selectedDate = isValidISO(parsed.selectedDate) ? parsed.selectedDate : today;
           const activeExists = cycles.some((c) => c.id === parsed.activeShoppingCycleId);
           const activeShoppingCycleId = activeExists
             ? parsed.activeShoppingCycleId
@@ -246,25 +246,45 @@
               ? cycles[0].id
               : null;
 
-          return {
+          let startShift14Applied = Boolean(parsed.startShift14Applied);
+          let migrated = false;
+          if (!startShift14Applied) {
+            if (cycles.length === 1 && cycles[0].startDate === "2026-12-13") {
+              cycles[0].startDate = "2026-12-14";
+              if (selectedDate === "2026-12-13") {
+                selectedDate = "2026-12-14";
+              }
+            }
+            startShift14Applied = true;
+            migrated = true;
+          }
+
+          const loadedState = {
             theme,
             view,
             selectedDate,
             activeShoppingCycleId,
+            startShift14Applied,
             cycles
           };
+          if (migrated) {
+            writeStorage(loadedState);
+          }
+          return loadedState;
         }
       } catch {
         // Corrupted JSON falls back to initial seed
       }
     }
 
-    const initialCycle = createCycle(today, DATA.defaultSelection);
+    const initialStart = addDaysISO(today, 1);
+    const initialCycle = createCycle(initialStart, DATA.defaultSelection);
     const initialState = {
       theme: "auto",
       view: "calendar",
-      selectedDate: today,
+      selectedDate: initialStart,
       activeShoppingCycleId: initialCycle.id,
+      startShift14Applied: true,
       cycles: [initialCycle]
     };
     writeStorage(initialState);
