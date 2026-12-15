@@ -5,6 +5,7 @@
   if (!DATA) return;
 
   const STORAGE_KEY = "kuchnia_state_v2";
+  const VALID_VIEWS = ["calendar", "planner", "shopping", "movement", "knowledge"];
 
   const AISLE_ORDER = [
     "Mięso",
@@ -116,6 +117,14 @@
     return typeof iso === "string" && /^\d{4}-\d{2}-\d{2}$/.test(iso);
   }
 
+  function getMondayISO(iso) {
+    const d = parseISO(isValidISO(iso) ? iso : getTodayISO());
+    const jsDay = d.getDay();
+    const mondayOffset = (jsDay + 6) % 7;
+    d.setDate(d.getDate() - mondayOffset);
+    return formatISO(d);
+  }
+
   function formatDateShortPL(iso) {
     const d = parseISO(iso);
     return `${d.getDate()} ${MONTHS_PL_SHORT[d.getMonth()]}`;
@@ -203,6 +212,29 @@
     }
   }
 
+  function sanitizeBooleanSlots(raw, len) {
+    const arr = Array.isArray(raw) ? raw : [];
+    const out = [];
+    for (let i = 0; i < len; i++) {
+      out.push(Boolean(arr[i]));
+    }
+    return out;
+  }
+
+  function sanitizeMovementLog(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+    const out = {};
+    for (const [weekKey, val] of Object.entries(raw)) {
+      if (!isValidISO(weekKey) || !val || typeof val !== "object") continue;
+      out[weekKey] = {
+        gym: sanitizeBooleanSlots(val.gym, 2),
+        mat: sanitizeBooleanSlots(val.mat, 5),
+        run: sanitizeBooleanSlots(val.run, 2)
+      };
+    }
+    return out;
+  }
+
   function loadState() {
     const today = getTodayISO();
     const raw = readRawStorage();
@@ -235,7 +267,7 @@
             .sort((a, b) => a.startDate.localeCompare(b.startDate));
 
           const theme = THEME_CYCLE.includes(parsed.theme) ? parsed.theme : "auto";
-          const view = ["calendar", "planner", "shopping"].includes(parsed.view)
+          const view = VALID_VIEWS.includes(parsed.view)
             ? parsed.view
             : "calendar";
           let selectedDate = isValidISO(parsed.selectedDate) ? parsed.selectedDate : today;
@@ -265,7 +297,8 @@
             selectedDate,
             activeShoppingCycleId,
             startShift14Applied,
-            cycles
+            cycles,
+            movementLog: sanitizeMovementLog(parsed.movementLog)
           };
           if (migrated) {
             writeStorage(loadedState);
@@ -285,7 +318,8 @@
       selectedDate: initialStart,
       activeShoppingCycleId: initialCycle.id,
       startShift14Applied: true,
-      cycles: [initialCycle]
+      cycles: [initialCycle],
+      movementLog: {}
     };
     writeStorage(initialState);
     return initialState;
@@ -312,6 +346,27 @@
 
   let shoppingSearch = "";
   let shoppingHideChecked = false;
+  let movementWeekOffset = 0;
+
+  function getMovementWeekRecord(weekISO) {
+    if (!state.movementLog || typeof state.movementLog !== "object") {
+      state.movementLog = {};
+    }
+    if (!state.movementLog[weekISO]) {
+      state.movementLog[weekISO] = {
+        gym: [false, false],
+        mat: [false, false, false, false, false],
+        run: [false, false]
+      };
+    } else {
+      state.movementLog[weekISO] = {
+        gym: sanitizeBooleanSlots(state.movementLog[weekISO].gym, 2),
+        mat: sanitizeBooleanSlots(state.movementLog[weekISO].mat, 5),
+        run: sanitizeBooleanSlots(state.movementLog[weekISO].run, 2)
+      };
+    }
+    return state.movementLog[weekISO];
+  }
 
   function saveState() {
     writeStorage(state);
@@ -566,6 +621,8 @@
       viewCalendar: document.getElementById("view-calendar"),
       viewPlanner: document.getElementById("view-planner"),
       viewShopping: document.getElementById("view-shopping"),
+      viewMovement: document.getElementById("view-movement"),
+      viewKnowledge: document.getElementById("view-knowledge"),
       viewPanels: Array.from(document.querySelectorAll("[data-view-panel]")),
       dialogRecipe: document.getElementById("dialog-recipe"),
       dialogRhythm: document.getElementById("dialog-rhythm"),
@@ -645,25 +702,6 @@
     dialog.close();
   }
 
-  function renderBasePrepBox(basePrep, customTitle) {
-    if (!basePrep) return null;
-    if (typeof basePrep === "string") {
-      return el("div", { className: "base-prep-box" }, el("strong", null, customTitle || "Baza 2-dniowa"), el("p", null, basePrep));
-    }
-    return el(
-      "div",
-      { className: "base-prep-box" },
-      el("strong", null, customTitle || basePrep.title || "Baza 2-dniowa"),
-      Array.isArray(basePrep.steps) && basePrep.steps.length
-        ? el(
-            "ol",
-            { className: "steps-list" },
-            basePrep.steps.map((s) => el("li", null, s))
-          )
-        : null
-    );
-  }
-
   function openRhythmDialog() {
     const dialog = dom.dialogRhythm;
     if (!dialog) return;
@@ -731,19 +769,150 @@
   }
 
   /**
-   * Renderuje pojedynczy chip składnika, wyróżniając dopiski "(zamiennik: ...)".
-   * @param {string} text
-   * @returns {HTMLLIElement}
+   * Oddziela czyste nazwy składników od dopisków "(... zamiennik: ...)".
+   * @param {string[]} ingredientsList
+   * @returns {{ cleanItems: string[], subs: Array<{ label: string, sub: string }> }}
    */
-  function renderIngredientChip(text) {
-    const parts = String(text || "").split(/(\((?:opcjonalnie,\s*)?zamiennik:[^)]+\))/gi);
-    const children = parts
-      .filter(Boolean)
-      .map((part) => (/^\((?:opcjonalnie,\s*)?zamiennik:/i.test(part) ? el("span", { className: "chip-sub" }, part) : part));
-    return el("li", { className: "ingredients-chip" }, children);
+  function parseIngredientsAndSubs(ingredientsList) {
+    const cleanItems = [];
+    const subs = [];
+    const subRegex = /\s*\(([^()]*?;\s*|opcjonalnie,\s*)?zamiennik:\s*([^)]+)\)/gi;
+
+    for (const rawEntry of ingredientsList || []) {
+      const raw = String(rawEntry || "").trim();
+      if (!raw) continue;
+
+      subRegex.lastIndex = 0;
+      let match;
+      while ((match = subRegex.exec(raw)) !== null) {
+        const beforeClean = raw
+          .slice(0, match.index)
+          .replace(/\s*—\s*na 2 dni[^(+]*/i, "")
+          .trim();
+        const sepParts = beforeClean.split(/(?:\+|,\s+|:\s+)/);
+        const label = (sepParts[sepParts.length - 1] || beforeClean).trim();
+        const sub = String(match[2] || "").trim();
+        if (label && sub) {
+          subs.push({ label, sub });
+        }
+      }
+
+      const cleaned = raw
+        .replace(subRegex, (_, prefix) => {
+          if (!prefix) return "";
+          const cleanPrefix = prefix.replace(/[;,\s]+$/g, "").trim();
+          return cleanPrefix ? ` (${cleanPrefix})` : "";
+        })
+        .replace(/\s+,/g, ",")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+
+      if (cleaned) {
+        cleanItems.push(cleaned);
+      }
+    }
+
+    return { cleanItems, subs };
   }
 
-  function renderRecipeDialogPart(kicker, recipe) {
+  function renderIngredientsSection(recipe) {
+    const { cleanItems, subs } = parseIngredientsAndSubs(recipe.ingredientsList || []);
+
+    return el(
+      "section",
+      { className: "recipe-col recipe-ingredients" },
+      el("h3", { className: "recipe-section-title" }, "Składniki"),
+      recipe.fromFridge
+        ? el(
+            "div",
+            { className: "fridge-banner" },
+            el("strong", null, "Z lodówki (z wczoraj): "),
+            recipe.fromFridge
+          )
+        : null,
+      cleanItems.length
+        ? el(
+            "ul",
+            { className: "ingredients-list" },
+            cleanItems.map((item) => el("li", null, item))
+          )
+        : null,
+      subs.length
+        ? el(
+            "details",
+            { className: "subs-details" },
+            el("summary", null, `Zamienniki składników (${subs.length})`),
+            el(
+              "ul",
+              { className: "subs-list" },
+              subs.map((s) => el("li", null, el("strong", null, s.label), ` → ${s.sub}`))
+            )
+          )
+        : null
+    );
+  }
+
+  function renderStepsSection(recipe, options = {}) {
+    const { isBlockDay1 = false, basePrep = null } = options;
+    const hasBaseSteps = isBlockDay1 && basePrep && Array.isArray(basePrep.steps) && basePrep.steps.length > 0;
+    const dishSteps = Array.isArray(recipe.steps) ? recipe.steps : [];
+
+    let stepsContent = null;
+    if (hasBaseSteps) {
+      stepsContent = [
+        el(
+          "div",
+          { className: "steps-phase" },
+          el(
+            "div",
+            { className: "steps-phase-label is-base" },
+            "Etap 1 · Baza na dziś i jutro ",
+            el("span", null, "(1 garnek + 1 patelnia)")
+          ),
+          el(
+            "ol",
+            { className: "steps-list" },
+            basePrep.steps.map((step) => el("li", null, step))
+          )
+        ),
+        dishSteps.length
+          ? el(
+              "div",
+              { className: "steps-phase" },
+              el("div", { className: "steps-phase-label is-dish" }, "Etap 2 · Dzisiejsze danie"),
+              el(
+                "ol",
+                { className: "steps-list", start: String(basePrep.steps.length + 1) },
+                dishSteps.map((step) => el("li", null, step))
+              )
+            )
+          : null
+      ];
+    } else if (dishSteps.length) {
+      stepsContent = el(
+        "ol",
+        { className: "steps-list" },
+        dishSteps.map((step) => el("li", null, step))
+      );
+    }
+
+    return el(
+      "section",
+      { className: "recipe-col recipe-steps" },
+      el("h3", { className: "recipe-section-title" }, "Krok po kroku"),
+      stepsContent,
+      recipe.gordonTip
+        ? el(
+            "div",
+            { className: "gordon-tip" },
+            el("strong", null, "Wskazówka Gordona: "),
+            recipe.gordonTip
+          )
+        : null
+    );
+  }
+
+  function renderRecipeDialogPart(kicker, recipe, options = {}) {
     const prep = recipe.prepTime || recipe.time;
     const fullKicker = [kicker, prep].filter(Boolean).join(" · ");
 
@@ -764,41 +933,15 @@
         fullKicker ? el("div", { className: "meal-kicker" }, fullKicker) : null,
         kicker ? el("h3", { className: "dish-title" }, recipe.title) : null,
         recipe.tagline ? el("p", { className: "meal-tagline" }, recipe.tagline) : null,
-        recipe.gordonTip
-          ? el(
-              "div",
-              { className: "gordon-tip" },
-              el("strong", null, "Wskazówka Gordona: "),
-              recipe.gordonTip
-            )
-          : null,
         recipe.oliveOilTip
           ? el("div", { className: "olive-strip" }, recipe.oliveOilTip)
           : null,
-        recipe.ingredientsList && recipe.ingredientsList.length
-          ? el(
-              "div",
-              { className: "dialog-section" },
-              el("h4", { style: "margin: 0;" }, "Składniki"),
-              el(
-                "ul",
-                { className: "ingredients-chips", style: "margin: 0; padding: 0; list-style: none;" },
-                recipe.ingredientsList.map((ing) => renderIngredientChip(ing))
-              )
-            )
-          : null,
-        recipe.steps && recipe.steps.length
-          ? el(
-              "div",
-              { className: "dialog-section" },
-              el("h4", { style: "margin: 0;" }, "Przygotowanie"),
-              el(
-                "ol",
-                { className: "steps-list" },
-                recipe.steps.map((step) => el("li", null, step))
-              )
-            )
-          : null
+        el(
+          "div",
+          { className: "dialog-recipe-grid" },
+          renderIngredientsSection(recipe),
+          renderStepsSection(recipe, options)
+        )
       )
     );
   }
@@ -812,11 +955,13 @@
 
     const contentNodes = isBlock
       ? [
-          item.basePrep
-            ? el("div", { className: "dialog-body", style: "padding-block-end: 0;" }, renderBasePrepBox(item.basePrep))
-            : null,
-          renderRecipeDialogPart("Dzień 1 bloku", item.day1),
-          renderRecipeDialogPart("Dzień 2 bloku", item.day2)
+          renderRecipeDialogPart("Dzień 1 bloku (gotujesz bazę)", item.day1, {
+            isBlockDay1: true,
+            basePrep: item.basePrep
+          }),
+          renderRecipeDialogPart("Dzień 2 bloku (z lodówki)", item.day2, {
+            isBlockDay1: false
+          })
         ]
       : [renderRecipeDialogPart(item.badge || "", item)];
 
@@ -896,7 +1041,7 @@
   }
 
   function switchView(view) {
-    if (!["calendar", "planner", "shopping"].includes(view)) return;
+    if (!VALID_VIEWS.includes(view)) return;
     state.view = view;
     saveState();
     const imported = importCycleFromUrl();
@@ -1073,7 +1218,7 @@
   }
 
   function renderMealCard(kicker, meal, options = {}) {
-    const { isHero = false, isLunch = false } = options;
+    const { isHero = false, isLunch = false, isBlockDay1 = false, basePrep = null } = options;
     const prep = meal.prepTime || meal.time;
 
     const imgAttrs = {
@@ -1094,36 +1239,24 @@
     return el(
       "article",
       { className: "meal-card" },
-      el("div", { className: "meal-photo-wrap" }, el("img", imgAttrs)),
+      el(
+        "header",
+        { className: "meal-header" },
+        el("div", { className: "meal-photo-wrap" }, el("img", imgAttrs)),
+        el(
+          "div",
+          { className: "meal-intro" },
+          el("div", { className: "meal-kicker" }, [kicker, prep].filter(Boolean).join(" · ")),
+          el("h2", { className: "dish-title" }, meal.title),
+          meal.tagline ? el("p", { className: "meal-tagline" }, meal.tagline) : null,
+          oliveText ? el("div", { className: "olive-strip" }, oliveText) : null
+        )
+      ),
       el(
         "div",
-        { className: "meal-content" },
-        el("div", { className: "meal-kicker" }, [kicker, prep].filter(Boolean).join(" · ")),
-        el("h2", { className: "dish-title" }, meal.title),
-        meal.tagline ? el("p", { className: "meal-tagline" }, meal.tagline) : null,
-        meal.gordonTip
-          ? el(
-              "div",
-              { className: "gordon-tip" },
-              el("strong", null, "Wskazówka Gordona: "),
-              meal.gordonTip
-            )
-          : null,
-        oliveText ? el("div", { className: "olive-strip" }, oliveText) : null,
-        meal.ingredientsList && meal.ingredientsList.length
-          ? el(
-              "ul",
-              { className: "ingredients-chips", style: "margin: 0; padding: 0; list-style: none;" },
-              meal.ingredientsList.map((ing) => renderIngredientChip(ing))
-            )
-          : null,
-        meal.steps && meal.steps.length
-          ? el(
-              "ol",
-              { className: "steps-list" },
-              meal.steps.map((step) => el("li", null, step))
-            )
-          : null
+        { className: "meal-recipe-grid" },
+        renderIngredientsSection(meal),
+        renderStepsSection(meal, { isBlockDay1, basePrep })
       )
     );
   }
@@ -1226,16 +1359,8 @@
       )
     );
 
-    const blockDayStatus = meals.isBlockDay1
-      ? `Dzień 1 bloku (${meals.lunchBlock.title}) — gotujesz bazę na 2 dni`
-      : `Dzień 2 bloku (${meals.lunchBlock.title}) — używasz bazy z lodówki`;
-
-    const basePrepBox = meals.lunchBlock.basePrep
-      ? renderBasePrepBox(meals.lunchBlock.basePrep, blockDayStatus)
-      : null;
-
     const lunchKicker = `Obiad · ${meals.proteinKind === "beef" ? "Wołowina <10%" : "Drób"} · ${
-      meals.lunchDay.badge || (meals.isBlockDay1 ? "Dzień bazy" : "Baza z lodówki")
+      meals.isBlockDay1 ? "Dzień 1 z 2 (gotujesz bazę)" : "Dzień 2 z 2 (z lodówki)"
     }`;
 
     const feed = el(
@@ -1244,11 +1369,15 @@
       renderMealCard(`Śniadanie · ${formatDateLongPL(state.selectedDate)}`, meals.breakfast, {
         isHero: true
       }),
-      renderMealCard(lunchKicker, meals.lunchDay, { isLunch: true }),
+      renderMealCard(lunchKicker, meals.lunchDay, {
+        isLunch: true,
+        isBlockDay1: meals.isBlockDay1,
+        basePrep: meals.lunchBlock.basePrep
+      }),
       renderMealCard(`Wieczorny blender · ${meals.blender.kcal || "~900 kcal"}`, meals.blender)
     );
 
-    return el("div", { className: "day-stage" }, cycleStrip, basePrepBox, feed);
+    return el("div", { className: "day-stage" }, cycleStrip, feed);
   }
 
   function renderCalendarView() {
@@ -2383,6 +2512,540 @@
     dom.viewShopping.appendChild(shell);
   }
 
+  // --- Movement View ---
+  function renderMovementView() {
+    clearNode(dom.viewMovement);
+    const mov = DATA.movement;
+    if (!mov) return;
+
+    const currentMonday = getMondayISO(getTodayISO());
+    const activeWeekISO = addDaysISO(currentMonday, movementWeekOffset * 7);
+    const activeWeekEndISO = addDaysISO(activeWeekISO, 6);
+    const weekRecord = getMovementWeekRecord(activeWeekISO);
+
+    const header = el(
+      "header",
+      { className: "section-header" },
+      el(
+        "div",
+        null,
+        el("h1", null, mov.title),
+        el("p", { className: "section-subtitle" }, mov.subtitle)
+      ),
+      el(
+        "div",
+        { className: "week-nav-bar" },
+        el(
+          "button",
+          {
+            type: "button",
+            className: "icon-btn",
+            "aria-label": "Poprzedni tydzień",
+            onClick: () => {
+              movementWeekOffset -= 1;
+              renderMovementView();
+            }
+          },
+          "‹"
+        ),
+        el(
+          "span",
+          { className: "week-range-label" },
+          `${formatDateShortPL(activeWeekISO)} – ${formatDateShortPL(activeWeekEndISO)}`
+        ),
+        movementWeekOffset !== 0
+          ? el(
+              "button",
+              {
+                type: "button",
+                className: "text-btn",
+                onClick: () => {
+                  movementWeekOffset = 0;
+                  renderMovementView();
+                }
+              },
+              "Ten tydzień"
+            )
+          : null,
+        el(
+          "button",
+          {
+            type: "button",
+            className: "icon-btn",
+            "aria-label": "Następny tydzień",
+            onClick: () => {
+              movementWeekOffset += 1;
+              renderMovementView();
+            }
+          },
+          "›"
+        )
+      )
+    );
+
+    const trackerCards = (mov.weeklyTargets || []).map((targetSpec) => {
+      const slots = weekRecord[targetSpec.id] || [];
+      const doneCount = slots.filter(Boolean).length;
+      const isComplete = doneCount >= targetSpec.target;
+
+      return el(
+        "div",
+        {
+          className: `tracker-card${targetSpec.optional ? " is-optional" : ""}${isComplete ? " is-complete" : ""}`
+        },
+        el(
+          "div",
+          { className: "tracker-card-head" },
+          el(
+            "div",
+            null,
+            el("h2", { className: "tracker-title" }, targetSpec.label),
+            el("p", { className: "tracker-hint" }, targetSpec.hint)
+          ),
+          el(
+            "span",
+            { className: "tracker-counter" },
+            `${doneCount} / ${targetSpec.target}`
+          )
+        ),
+        el(
+          "div",
+          { className: "tracker-slots", role: "group", "aria-label": targetSpec.label },
+          slots.map((checked, idx) =>
+            el(
+              "button",
+              {
+                type: "button",
+                className: `slot-btn${checked ? " is-done" : ""}`,
+                "aria-pressed": checked ? "true" : "false",
+                "aria-label": `${targetSpec.label} — sesja ${idx + 1}`,
+                onClick: () => {
+                  const rec = getMovementWeekRecord(activeWeekISO);
+                  rec[targetSpec.id][idx] = !rec[targetSpec.id][idx];
+                  saveState();
+                  renderMovementView();
+                }
+              },
+              el("span", { className: "slot-check", "aria-hidden": "true" }, checked ? "✓" : ""),
+              el("span", null, `#${idx + 1}`)
+            )
+          )
+        )
+      );
+    });
+
+    const trackerGrid = el("section", { className: "tracker-grid" }, trackerCards);
+
+    const gym = mov.gymPlan;
+    const gymCard = el(
+      "section",
+      { className: "movement-card" },
+      el(
+        "div",
+        { className: "movement-card-head" },
+        el("span", { className: "meal-kicker" }, "Medicover Sport · 2× / tydzień"),
+        el("h2", null, "Siłownia (Siła → Cardio)"),
+        el("p", { className: "step-meta" }, `${gym.frequency} · ${gym.duration}`)
+      ),
+      el(
+        "div",
+        { className: "order-callout" },
+        el("strong", null, "Zasada kolejności: "),
+        gym.orderRule
+      ),
+      el(
+        "div",
+        { className: "movement-subblock" },
+        el("h3", null, "Najlepsze okna czasowe"),
+        el(
+          "ul",
+          { className: "compact-bullet-list" },
+          (gym.bestWindows || []).map((win) => el("li", null, win))
+        )
+      ),
+      el(
+        "div",
+        { className: "movement-subblock" },
+        el("h3", null, "Część 1 · Siła FBW (30–35 min)"),
+        el("p", { className: "step-meta" }, gym.strengthNote),
+        el(
+          "ul",
+          { className: "exercise-list" },
+          (gym.strengthExercises || []).map((ex) =>
+            el(
+              "li",
+              { className: "exercise-item" },
+              el(
+                "div",
+                { className: "exercise-top" },
+                el("strong", null, ex.name),
+                el("span", { className: "choice-badge" }, ex.sets)
+              ),
+              el("p", { className: "exercise-note" }, ex.note)
+            )
+          )
+        )
+      ),
+      el(
+        "div",
+        { className: "movement-subblock" },
+        el("h3", null, "Część 2 · Cardio pod VO2max (15–20 min)"),
+        el("p", { className: "step-meta" }, gym.cardioBlock.equipment),
+        el(
+          "ul",
+          { className: "compact-bullet-list" },
+          (gym.cardioBlock.phases || []).map((ph) =>
+            el("li", null, el("strong", null, `${ph.stage}: `), ph.desc)
+          )
+        )
+      )
+    );
+
+    const mat = mov.matPlan;
+    const matCard = el(
+      "section",
+      { className: "movement-card" },
+      el(
+        "div",
+        { className: "movement-card-head" },
+        el("span", { className: "meal-kicker" }, "W domu · dni bez siłowni"),
+        el("h2", null, "Mata i stabilizacja L5-S1"),
+        el("p", { className: "step-meta" }, mat.frequency)
+      ),
+      el(
+        "div",
+        { className: "order-callout is-sage" },
+        el("strong", null, "Pora dnia (L5-S1): "),
+        mat.timingRule
+      ),
+      el(
+        "ul",
+        { className: "exercise-list" },
+        (mat.exercises || []).map((ex) =>
+          el(
+            "li",
+            { className: "exercise-item" },
+            el(
+              "div",
+              { className: "exercise-top" },
+              el("strong", null, ex.name),
+              el("span", { className: "choice-badge" }, ex.dose)
+            ),
+            el("p", { className: "exercise-note" }, ex.note)
+          )
+        )
+      )
+    );
+
+    const run = mov.runningPlan;
+    const runAndHabitsCard = el(
+      "section",
+      { className: "movement-card" },
+      el(
+        "div",
+        { className: "movement-card-head" },
+        el("span", { className: "meal-kicker" }, "Opcjonalnie + tło dnia"),
+        el("h2", null, "Spokojny bieg i nawyki przy biurku"),
+        el("p", { className: "step-meta" }, `${run.frequency} · ${run.duration}`)
+      ),
+      el(
+        "div",
+        { className: "movement-subblock" },
+        el("h3", null, "Zasady biegania zimą i przy T1D"),
+        el(
+          "ul",
+          { className: "compact-bullet-list" },
+          (run.rules || []).map((r) => el("li", null, r))
+        )
+      ),
+      el(
+        "div",
+        { className: "movement-subblock" },
+        el("h3", null, "Nawyki w ciągu dnia (zamiast spacerów bez celu)"),
+        el(
+          "ul",
+          { className: "compact-bullet-list" },
+          (mov.dailyHabits || []).map((h) => el("li", null, h))
+        )
+      )
+    );
+
+    const rightColumn = el("div", { className: "movement-side-col" }, matCard, runAndHabitsCard);
+    const movementGrid = el("div", { className: "movement-grid" }, gymCard, rightColumn);
+
+    const placesSection = el(
+      "section",
+      { className: "movement-section-block" },
+      el(
+        "div",
+        { className: "step-heading" },
+        el(
+          "div",
+          null,
+          el("h2", null, "Placówki Medicover Sport (pieszo spod Galerii Krakowskiej)"),
+          el("p", { className: "step-meta" }, mov.excludedNote)
+        )
+      ),
+      el(
+        "div",
+        { className: "places-grid" },
+        (mov.places || []).map((pl) =>
+          el(
+            "article",
+            { className: "place-card" },
+            el("span", { className: "choice-badge" }, pl.rank),
+            el("h3", null, pl.name),
+            el("p", { className: "place-address" }, pl.address),
+            el("p", { className: "place-terms" }, pl.terms),
+            el("p", { className: "place-note" }, pl.note)
+          )
+        )
+      )
+    );
+
+    const safetySection = el(
+      "section",
+      { className: "safety-banner" },
+      el("h2", null, "Bezpiecznik MiniMed 780G przy ruchu"),
+      el(
+        "ul",
+        { className: "safety-list" },
+        (mov.pumpSafety || []).map((item) =>
+          el("li", null, el("strong", null, `${item.label}: `), item.text)
+        )
+      )
+    );
+
+    const shell = el(
+      "div",
+      { className: "movement-shell" },
+      header,
+      trackerGrid,
+      movementGrid,
+      placesSection,
+      safetySection
+    );
+    dom.viewMovement.appendChild(shell);
+  }
+
+  // --- Knowledge Base View ---
+  function buildKnowledgeMarkdown() {
+    const kb = DATA.knowledgeBase;
+    const mov = DATA.movement;
+    if (!kb) return "";
+
+    const lines = [
+      `# ${kb.title}`,
+      `> Stan na: ${kb.updatedAt}`,
+      "",
+      "## Profil i parametry bazowe"
+    ];
+
+    for (const item of kb.profileItems || []) {
+      lines.push(`- **${item.label}:** ${item.value}`);
+    }
+
+    for (const pillar of kb.pillars || []) {
+      lines.push("", `## ${pillar.title}`, pillar.summary);
+      for (const pt of pillar.points || []) {
+        lines.push(`- ${pt}`);
+      }
+    }
+
+    lines.push("", "## Rytm dnia i suplementacja");
+    for (const step of DATA.dailyRhythm || []) {
+      lines.push(`- **${step.time} — ${step.title}:** ${step.text}`);
+    }
+    lines.push("", "### Suplementacja bazowa");
+    for (const supp of DATA.supplements || []) {
+      lines.push(`- **${supp.name}** (${supp.dose}): ${supp.timing}`);
+    }
+
+    if (mov) {
+      lines.push("", `## ${mov.title}`);
+      lines.push(`- **Siłownia (${mov.gymPlan.frequency}):** ${mov.gymPlan.duration}. ${mov.gymPlan.orderRule}`);
+      lines.push(`- **Mata w domu (${mov.matPlan.frequency}):** ${mov.matPlan.timingRule}`);
+      lines.push(`- **Bieg opcjonalny (${mov.runningPlan.frequency}):** ${mov.runningPlan.duration}.`);
+      lines.push(`- **Placówka bazowa:** ${mov.places[0].name}, ${mov.places[0].address} (${mov.places[0].terms})`);
+    }
+
+    lines.push("", "## Checklista kontrolna dla Muse AI");
+    (kb.museAuditChecklist || []).forEach((row, idx) => {
+      lines.push(`${idx + 1}. **${row.area}** (${row.target}) — ${row.question}`);
+    });
+
+    return lines.join("\n");
+  }
+
+  function renderKnowledgeView() {
+    clearNode(dom.viewKnowledge);
+    const kb = DATA.knowledgeBase;
+    if (!kb) return;
+
+    const header = el(
+      "header",
+      { className: "section-header" },
+      el(
+        "div",
+        null,
+        el("span", { className: "meal-kicker" }, `Stan na ${kb.updatedAt} · Źródło prawdy dla Muse AI`),
+        el("h1", null, kb.title),
+        el("p", { className: "section-subtitle" }, kb.subtitle)
+      ),
+      el(
+        "div",
+        { className: "kb-actions" },
+        el(
+          "button",
+          {
+            type: "button",
+            className: "btn-primary",
+            onClick: () => {
+              copyTextToClipboard(buildKnowledgeMarkdown()).then((ok) => {
+                showToast(
+                  ok
+                    ? "Skopiowano bazę wiedzy (Markdown) — wklej do Muse AI"
+                    : "Nie udało się skopiować — otwórz zdrowie.md obok"
+                );
+              });
+            }
+          },
+          "Kopiuj bazę dla AI"
+        ),
+        el(
+          "a",
+          {
+            href: kb.markdownUrl || "zdrowie.md",
+            target: "_blank",
+            rel: "noopener",
+            className: "ghost-btn"
+          },
+          "Otwórz zdrowie.md ↗"
+        )
+      )
+    );
+
+    const profileCard = el(
+      "section",
+      { className: "kb-section-card" },
+      el("h2", null, "Profil i parametry bazowe"),
+      el(
+        "dl",
+        { className: "kb-profile-grid" },
+        (kb.profileItems || []).map((item) =>
+          el(
+            "div",
+            { className: "kb-profile-item" },
+            el("dt", null, item.label),
+            el("dd", null, item.value)
+          )
+        )
+      )
+    );
+
+    const pillarsGrid = el(
+      "section",
+      { className: "kb-pillars-grid" },
+      (kb.pillars || []).map((pillar) =>
+        el(
+          "article",
+          { className: "kb-pillar-card" },
+          el("span", { className: "choice-badge" }, pillar.tag),
+          el("h2", null, pillar.title),
+          el("p", { className: "kb-pillar-summary" }, pillar.summary),
+          el(
+            "ul",
+            { className: "compact-bullet-list" },
+            (pillar.points || []).map((pt) => el("li", null, pt))
+          )
+        )
+      )
+    );
+
+    const rhythmAndSuppsCard = el(
+      "section",
+      { className: "kb-section-card" },
+      el("h2", null, "Rytm dnia i suplementacja bazowa"),
+      el(
+        "div",
+        { className: "kb-rhythm-split" },
+        el(
+          "ul",
+          { className: "rhythm-list" },
+          (DATA.dailyRhythm || []).map((step) =>
+            el(
+              "li",
+              { className: "rhythm-item" },
+              el("span", { className: "meal-kicker" }, step.time),
+              el("strong", null, step.title),
+              el("p", { className: "step-meta" }, step.text)
+            )
+          )
+        ),
+        el(
+          "div",
+          { className: "supplements-grid" },
+          (DATA.supplements || []).map((supp) =>
+            el(
+              "div",
+              { style: "display: grid; gap: 0.3rem; align-content: start;" },
+              el("strong", null, supp.name),
+              el("span", { className: "choice-badge" }, supp.dose),
+              el("p", { className: "step-meta" }, supp.timing)
+            )
+          )
+        )
+      )
+    );
+
+    const auditCard = el(
+      "section",
+      { className: "kb-section-card kb-audit-card" },
+      el(
+        "div",
+        { className: "step-heading" },
+        el(
+          "div",
+          null,
+          el("h2", null, "Checklista kontrolna dla Muse AI"),
+          el(
+            "p",
+            { className: "step-meta" },
+            "Na podstawie tych 7 punktów asystent rozlicza tydzień bez wciskania codziennego cardio ani zbędnych komplikacji."
+          )
+        )
+      ),
+      el(
+        "ol",
+        { className: "audit-list" },
+        (kb.museAuditChecklist || []).map((row) =>
+          el(
+            "li",
+            { className: "audit-item" },
+            el(
+              "div",
+              { className: "audit-head" },
+              el("strong", null, row.area),
+              el("span", { className: "choice-badge" }, row.target)
+            ),
+            el("p", { className: "audit-question" }, row.question)
+          )
+        )
+      )
+    );
+
+    const shell = el(
+      "div",
+      { className: "kb-shell" },
+      header,
+      profileCard,
+      pillarsGrid,
+      rhythmAndSuppsCard,
+      auditCard
+    );
+    dom.viewKnowledge.appendChild(shell);
+  }
+
   function renderAll() {
     applyTheme();
     updateNavAndBadge();
@@ -2392,6 +3055,10 @@
       renderPlannerView();
     } else if (state.view === "shopping") {
       renderShoppingView();
+    } else if (state.view === "movement") {
+      renderMovementView();
+    } else if (state.view === "knowledge") {
+      renderKnowledgeView();
     }
   }
 

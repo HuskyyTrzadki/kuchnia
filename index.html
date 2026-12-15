@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Kuchnia">
+  <meta name="apple-mobile-web-app-title" content="Zdrowie">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#FAF8F4">
   <script>
@@ -16,7 +16,7 @@
       }
     } catch (e) {}
   </script>
-  <title>Kuchnia · Plan 4-dniowy</title>
+  <title>Zdrowie · Dieta, ruch i baza wiedzy</title>
   <link rel="stylesheet" href="styles.css">
   <script src="data.js" defer></script>
   <script src="app.js" defer></script>
@@ -24,14 +24,16 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-title">Kuchnia</span>
-      <span class="brand-sub">4-dniowy plan</span>
+      <span class="brand-title">Zdrowie</span>
+      <span class="brand-sub">Dieta · Ruch · Baza</span>
     </div>
 
     <nav class="main-nav" aria-label="Główna nawigacja">
       <button type="button" class="nav-btn" data-view="calendar" aria-current="page">Kalendarz</button>
-      <button type="button" class="nav-btn" data-view="planner">Nowy plan</button>
+      <button type="button" class="nav-btn" data-view="planner">Plan</button>
       <button type="button" class="nav-btn" data-view="shopping">Zakupy <span class="nav-badge" id="nav-shopping-badge" hidden></span></button>
+      <button type="button" class="nav-btn" data-view="movement">Ruch</button>
+      <button type="button" class="nav-btn" data-view="knowledge">Baza</button>
     </nav>
 
     <div class="topbar-actions">
@@ -44,6 +46,8 @@
     <section id="view-calendar" class="view-section" data-view-panel="calendar"></section>
     <section id="view-planner" class="view-section" data-view-panel="planner" hidden></section>
     <section id="view-shopping" class="view-section" data-view-panel="shopping" hidden></section>
+    <section id="view-movement" class="view-section" data-view-panel="movement" hidden></section>
+    <section id="view-knowledge" class="view-section" data-view-panel="knowledge" hidden></section>
   </main>
 
   <dialog id="dialog-recipe" class="editorial-dialog" closedby="any" aria-labelledby="dialog-recipe-title"></dialog>

@@ -90,15 +90,6 @@ window.KUCHNIA_DATA = {
       substitute: "Świeży kalafior lub cukinia",
       location: "Warzywniak — świeże warzywa (często w chłodzonej części)"
     },
-    "baby-spinach": {
-      name: "Szpinak baby myty",
-      category: "Warzywa i świeże zioła",
-      unit: "g",
-      packSize: 100,
-      packLabel: "paczka 100–125 g",
-      substitute: "Rukola, jarmuż baby albo drobno pokrojona cukinia/brokuł",
-      location: "Warzywniak — otwarta lodówka z mytymi sałatami w paczkach"
-    },
     "cherry-tomatoes": {
       name: "Pomidorki koktajlowe (najlepiej na gałązce)",
       category: "Warzywa i świeże zioła",
@@ -214,13 +205,23 @@ window.KUCHNIA_DATA = {
     },
 
     // Zamrażarka
+    "frozen-spinach": {
+      name: "Szpinak mrożony (całe liście w brykietach)",
+      category: "Zamrażarka",
+      unit: "g",
+      packSize: 450,
+      packLabel: "opak. 450 g",
+      note: "Wybieraj całe liście w kostkach/porcjach (nie mieloną papkę) — łatwo wrzucić 2–3 kostki na patelnię.",
+      substitute: "Świeży szpinak baby (100 g) lub rukola",
+      location: "Zamrażarki (szafy/skrzynie) — sekcja warzywa mrożone (obok owoców jagodowych)"
+    },
     "frozen-raspberries": {
       name: "Maliny mrożone",
       category: "Zamrażarka",
       unit: "g",
       packSize: 450,
       packLabel: "opak. 450 g",
-      note: "Jedyna mrożonka pod małą zamrażarkę.",
+      note: "Mrożonka pod małą zamrażarkę (obok szpinaku).",
       substitute: "Mrożone borówki, truskawki lub owoce leśne bez cukru",
       location: "Zamrażarki (szafy/skrzynie) — sekcja owoce mrożone"
     },
@@ -230,7 +231,7 @@ window.KUCHNIA_DATA = {
       unit: "g",
       packSize: 450,
       packLabel: "opak. 450 g",
-      note: "Jedyna mrożonka pod małą zamrażarkę.",
+      note: "Mrożonka pod małą zamrażarkę (obok szpinaku).",
       substitute: "Mrożone maliny, czarne porzeczki lub owoce leśne bez cukru",
       location: "Zamrażarki (szafy/skrzynie) — sekcja owoce mrożone"
     },
@@ -397,35 +398,40 @@ window.KUCHNIA_DATA = {
   breakfasts: [
     {
       id: "eggs-ramsay",
-      title: "Kremowa jajecznica à la Gordon",
+      title: "Kremowa jajecznica à la Gordon ze szpinakiem, papryką i pomidorkami",
       shortTitle: "Jajecznica Gordona",
       badge: "Tylko dla mnie",
-      prepTime: "5 min",
+      prepTime: "7 min",
       image: "assets/images/breakfast-eggs-ramsay.jpg",
-      tagline: "Aksamitna jak z MasterChefa — zimny start, 3 cykle na ogniu i jogurt 2% zamiast masła.",
-      gordonTip: "Wbij jaja do ZIMNEGO rondelka z oliwą i mieszaj bez przerwy: 30 sek. na małym ogniu / 20 sek. poza ogniem. Sól jodowana dopiero na sam koniec — wcześniej rozrzedza białko. Zamiast crème fraîche i masła (nasycone pod ApoB) na finiszu wmieszaj zimny jogurt grecki 2%: daje identyczną kremowość i zatrzymuje ścinanie.",
+      tagline: "Aksamitna jak z MasterChefa — zimny start, jogurt 2%, mrożony szpinak, papryka i przypalone pomidorki z 1 patelni.",
+      gordonTip: "Najpierw na tej samej patelni odparuj wodę ze szpinaku z papryką i krótko przypal pomidorki, po czym zdejmij wszystko na talerz. Daj patelni 30–60 sek. przestygnąć i wbij jaja na zimny/letni start (30 sek. na małym ogniu / 20 sek. poza ogniem). Sól jodowana i zimny jogurt grecki 2% dopiero po zdjęciu z palnika.",
       ingredientsList: [
         "4 jaja L",
+        "1/2 czerwonej papryki (w kostkę)",
+        "90 g mrożonego szpinaku w liściach (2–3 kostki; zamiennik: garść świeżego szpinaku baby)",
+        "120 g pomidorków koktajlowych (zamiennik: zwykły pomidor)",
         "1 łyżka oliwy Extra Virgin",
         "90 g zimnego jogurtu greckiego 2% (zamiennik: Skyr z łyżką wody)",
         "1/2 pęczka świeżego szczypiorku (drobno cięty nożyczkami)",
-        "120 g pomidorków koktajlowych (zamiennik: zwykły pomidor)",
         "Opcjonalnie: 1 kromka chleba żytniego na zakwasie (zamiennik: pełnoziarnisty lub pomiń)",
         "Sól jodowana i świeżo mielony pieprz czarny (na sam koniec)"
       ],
       steps: [
-        "Na suchej patelni lub obok na rancie szybko przypal przez 90 sek. pomidorki koktajlowe z kroplą oliwy, aż skórka lekko pęknie.",
-        "Do ZIMNEGO małego garnka lub rondelka wlej 1 łyżkę oliwy EVOO i wbij 4 całe jaja L (nie roztrzepuj wcześniej).",
+        "Na patelnię lub rondelek z kroplą oliwy wrzuć pokrojoną w kostkę 1/2 czerwonej papryki i 2–3 kostki mrożonego szpinaku (ok. 90 g). Smaż ok. 2 min na średnio-mocnym ogniu, aż szpinak się rozmrozi i dokładnie odparuje wodę.",
+        "Dorzuć pomidorki koktajlowe i podsmaż jeszcze ~60–90 sek., aż skórka lekko pęknie. Dopraw warzywa szczyptą soli i pieprzu, przełóż na talerz.",
+        "Zdejmij patelnię z ognia na 30–60 sek., żeby lekko przestygła (jajecznica Gordona lubi letni/zimny start). Wlej 1 łyżkę oliwy EVOO i wbij 4 całe jaja L (nie roztrzepuj wcześniej).",
         "Postaw na małym ogniu i mieszaj non stop silikonową szpatułką, zagarniając dno i ścianki przez 30 sek., po czym zdejmij z palnika na 20 sek. (ciągle mieszając).",
         "Powtórz 3 takie cykle (ok. 3 min), aż powstaną drobne, jedwabiste, lekko wilgotne grudki.",
-        "Zdejmij garnek z ognia, dopiero teraz dopraw solą jodowaną oraz pieprzem i energicznie wmieszaj 90 g ZIMNEGO jogurtu greckiego 2% oraz posiekany szczypiorek.",
-        "Przełóż na talerz (opcjonalnie na grzankę z żytniego zakwasu) obok przypalonych pomidorków."
+        "Zdejmij z ognia, dopiero teraz dopraw solą jodowaną oraz pieprzem i energicznie wmieszaj 90 g ZIMNEGO jogurtu greckiego 2% oraz posiekany szczypiorek.",
+        "Wyłóż na talerz obok ciepłych warzyw (opcjonalnie na grzankę z żytniego zakwasu)."
       ],
       shopping: [
         { id: "eggs", qty: 4 },
+        { id: "red-pepper", qty: 0.5 },
+        { id: "frozen-spinach", qty: 90 },
+        { id: "cherry-tomatoes", qty: 120 },
         { id: "greek-yogurt-2", qty: 90 },
         { id: "chives", qty: 0.5 },
-        { id: "cherry-tomatoes", qty: 120 },
         { id: "rye-sourdough", qty: 1, note: "opcjonalnie 1 kromka" },
         { id: "olive-oil", qty: 1 },
         { id: "spices", qty: 1, note: "sól jodowana, pieprz" }
@@ -500,44 +506,6 @@ window.KUCHNIA_DATA = {
         { id: "olive-oil", qty: 1 },
         { id: "spices", qty: 1, note: "kumin, wędzona papryka, chili, sól jodowana, pieprz" }
       ]
-    },
-    {
-      id: "eggs-mushrooms",
-      title: "Jajka z karmelizowanymi pieczarkami i szpinakiem",
-      shortTitle: "Jajka i pieczarki",
-      badge: "Tylko dla mnie",
-      prepTime: "7 min",
-      image: "assets/images/breakfast-eggs-mushrooms.jpg",
-      tagline: "Głęboki smak umami brązowych pieczarek, świeży tymianek, szpinak i kropla cytryny.",
-      gordonTip: "Złota zasada Gordona przy grzybach: wrzucasz pieczarki na bardzo gorącą patelnię BEZ SOLI i nie ruszasz przez pierwszą minutę! Sól od początku wyciąga wodę i robi parówkę zamiast złotej karmelizacji.",
-      ingredientsList: [
-        "4 jaja L",
-        "150 g pieczarek brązowych (zamiennik: zwykłe białe pieczarki)",
-        "60 g świeżego szpinaku baby (zamiennik: rukola lub cukinia)",
-        "1 ząbek czosnku (cienko pokrojony)",
-        "1 łyżka oliwy Extra Virgin",
-        "90 g jogurtu greckiego 2% (zamiennik: Skyr z łyżką wody)",
-        "1/4 pęczka świeżego koperku (zamiennik: szczypiorek lub natka)",
-        "Ćwiartka cytryny (do skropienia szpinaku)",
-        "1/2 łyżeczki tymianku (zamiennik: zioła prowansalskie), sól jodowana, pieprz (na końcu)"
-      ],
-      steps: [
-        "Mocno rozgrzej patelnię z 1 łyżką oliwy EVOO. Wrzuć plastry pieczarek w jednej warstwie (BEZ SOLI) i smaż 3 min, mieszając dopiero gdy złapią złoty kolor.",
-        "Zmniejsz ogień, dodaj czosnek i tymianek na 30 sek., następnie wrzuć 60 g szpinaku baby i duś 30 sek., aż liście zwiędną; skrop kilkoma kroplami soku z cytryny.",
-        "Dopiero teraz dopraw warzywa solą jodowaną i pieprzem, zrób miejsce na patelni i wbij 4 jaja L (sadzone pod przykryciem przez 3 min lub lekko mieszane).",
-        "Podaj na talerzu z 90 g chłodnego jogurtu greckiego 2% wymieszanego z posiekanym koperkiem."
-      ],
-      shopping: [
-        { id: "eggs", qty: 4 },
-        { id: "mushrooms", qty: 150 },
-        { id: "baby-spinach", qty: 60 },
-        { id: "garlic", qty: 1 },
-        { id: "lemon", qty: 0.25 },
-        { id: "greek-yogurt-2", qty: 90 },
-        { id: "dill", qty: 0.25 },
-        { id: "olive-oil", qty: 1 },
-        { id: "spices", qty: 1, note: "tymianek, sól jodowana, pieprz" }
-      ]
     }
   ],
 
@@ -550,20 +518,21 @@ window.KUCHNIA_DATA = {
         basePrep: {
           title: "Baza na 2 dni (robiona w Dniu 1 · 1 garnek + 1 patelnia)",
           steps: [
-            "240 g suchego ryżu basmati dokładnie przepłukać w garnku, ugotować luzem w dużej ilości osolonej wody jak makaron (11–12 min) i odcedzić. Połowa na dziś, druga połowa po wystygnięciu do lodówki na jutro (skrobia oporna dla łagodniejszej glikemii).",
-            "550 g filetu z uda kurczaka/indyka osuszyć papierowym ręcznikiem, pokroić w równe kawałki, posolić solą jodowaną, popieprzyć i obsmażyć partią lub w jednej warstwie na 1 łyżce oliwy EVOO (6–7 min na rumiano, pod koniec 1 ząbek czosnku). Połowę odłożyć do pojemnika na jutro."
+            "Przepłucz 240 g suchego ryżu basmati i ugotuj luzem w dużej ilości osolonej wody (11–12 min, jak makaron), potem odcedź. Połowę podasz dziś, drugą połowę po wystygnięciu schowaj do lodówki na jutro.",
+            "Osusz 550 g filetu z uda kurczaka/indyka, pokrój w równe kawałki, dopraw solą jodowaną i pieprzem. Usmaż na 1 łyżce oliwy EVOO (6–7 min na rumiano, pod koniec 1 ząbek czosnku). Połowę odłóż do pojemnika na jutro, a dzisiejszą połowę zdejmij na chwilę na talerz."
           ]
         },
         day1: {
           title: "Złoty drób z cytrynowym Chimichurri i cukinią",
           shortTitle: "Drób Chimichurri",
           image: "assets/images/lunch-poultry-chimichurri.jpg",
-          time: "15 min",
+          time: "25 min",
           badge: "Z Marceliną · Dzień bazy",
           tagline: "Ręcznie siekane, szmaragdowe chimichurri z pietruszką, czosnkiem i cytryną + opalona cukinia.",
           gordonTip: "Zioła do chimichurri ZAWSZE siekaj ostrym nożem na desce — nigdy nie wrzucaj ich do blendera! Blender rozgrzewa ostrza i miażdży chlorofil, przez co sos robi się błotnisty i gorzki.",
           ingredientsList: [
-            "Połowa drobiu z bazy (zamiennik: pierś z kurczaka) + połowa ryżu basmati (zamiennik: parboiled/jaśminowy)",
+            "550 g filetu z uda kurczaka/indyka — na 2 dni, połowa na jutro (zamiennik: pierś z kurczaka)",
+            "240 g suchego ryżu basmati — na 2 dni, połowa na jutro (zamiennik: parboiled/jaśminowy)",
             "1,5 średniej cukinii (zamiennik: papryka lub brokuł)",
             "1 pęczek świeżej natki pietruszki (drobno posiekany nożem)",
             "2 ząbki czosnku (bardzo drobno posiekane)",
@@ -572,9 +541,9 @@ window.KUCHNIA_DATA = {
             "Szczypta płatków chili, sól jodowana, pieprz"
           ],
           steps: [
-            "W miseczce wymieszaj ręcznie posiekaną natkę pietruszki, 2 ząbki czosnku, szczyptę chili, startą skórkę i sok z połowy cytryny, 2 łyżki oliwy EVOO oraz szczyptę soli — odstaw na 5 min, żeby smaki się połączyły.",
-            "Na patelni po zdjęciu drobiu mocno przypal cukinię (4–5 min na dużym ogniu, nie mieszając co sekundę, żeby złapała brązowe przypalenia), pod koniec oprósz solą i pieprzem.",
-            "Wyłóż na talerze dzisiejszy ryż basmati, gorącego drobia i cukinię, a całość obficie polej świeżym chimichurri."
+            "Gdy ryż i drób dochodzą, wymieszaj w miseczce ręcznie posiekaną natkę pietruszki, 2 ząbki czosnku, szczyptę chili, startą skórkę i sok z połowy cytryny, 2 łyżki oliwy EVOO oraz szczyptę soli — odstaw, żeby smaki się połączyły.",
+            "Na tej samej patelni po zdjęciu drobiu mocno przypal cukinię (4–5 min na dużym ogniu, nie mieszając co sekundę, żeby złapała brązowe przypalenia), pod koniec oprósz solą i pieprzem.",
+            "Wyłóż na talerze dzisiejszą połowę ryżu basmati, gorącego drobia i cukinię, a całość obficie polej świeżym chimichurri."
           ],
           oliveOilTip: "2 łyżki oliwy EVOO wchodzą już na zimno w chimichurri — na swój talerz możesz dolać jeszcze 0,5–1 łyżkę."
         },
@@ -586,8 +555,8 @@ window.KUCHNIA_DATA = {
           badge: "Z Marceliną · Baza z lodówki",
           tagline: "Opalona papryka w paskach, dymne przyprawy, sok z limonki i świeża kolendra z chłodnym jogurtem.",
           gordonTip: "Paprykę i cebulę wrzuć na mocno rozgrzaną patelnię w cienkich paskach — potrzebują lekkiego przypalenia na brzegach dla naturalnej słodyczy. Kumin i wędzoną paprykę praż 30 sek. na samym końcu przed mięsem, a limonkę i kolendrę dodaj dopiero po zdjęciu z ognia!",
+          fromFridge: "Druga połowa usmażonego wczoraj drobiu (~275 g) + druga połowa schłodzonego ryżu basmati",
           ingredientsList: [
-            "Druga połowa drobiu i schłodzony ryż basmati z wczoraj",
             "2 czerwone papryki (w paski)",
             "1 czerwona cebula (zamiennik: zwykła cebula żółta)",
             "1 łyżka oliwy Extra Virgin do smażenia",
@@ -626,20 +595,21 @@ window.KUCHNIA_DATA = {
         basePrep: {
           title: "Baza na 2 dni (robiona w Dniu 1 · 1 garnek + 1 patelnia)",
           steps: [
-            "240 g ryżu basmati ugotować luzem w garnku z osoloną wodą (11–12 min); tuż przed odcedzeniem zachować 100 ml wody z gotowania ryżu! Połowę ryżu odłożyć na dziś, połowę do lodówki na jutro.",
-            "550 g filetu z uda kurczaka/indyka obsmażyć na 1 łyżce oliwy EVOO na złoto (6–7 min) — nie szorować przywartych złotych drobinek z patelni (to baza sosu!). Połowę mięsa odłożyć na jutro."
+            "Ugotuj 240 g ryżu basmati luzem w garnku osolonej wody (11–12 min). Tuż przed odcedzeniem odlej ok. 100 ml wody z gotowania ryżu (do sosu!). Połowę ryżu zostaw na dziś, drugą połowę po wystygnięciu schowaj do lodówki na jutro.",
+            "Pokrój 550 g filetu z uda kurczaka/indyka, posól i popieprz, obsmaż na 1 łyżce oliwy EVOO na złoto (6–7 min). Połowę odłóż do pojemnika na jutro, drugą połowę zdejmij na talerz — NIE myj złotych przywartych drobinek z dna patelni (to baza sosu!)."
           ]
         },
         day1: {
           title: "Kurczak cytrynowo-czosnkowy z cukinią i pietruszką",
           shortTitle: "Kurczak cytrynowy",
           image: "assets/images/lunch-poultry-lemon.jpg",
-          time: "15 min",
+          time: "25 min",
           badge: "Z Marceliną · Dzień bazy",
           tagline: "Błyskawiczny, lśniący pan sauce z cytryny i skrobiowej wody z ryżu — bez kropli śmietany.",
           gordonTip: "Skrobiowa woda z gotowania ryżu plus sok z cytryny i złoty osad z dna patelni (fond) tworzą w 30 sekund jedwabistą glazurę, która oblepia mięso i cukinię jak sos maślany, ale ma zero tłuszczów nasyconych.",
           ingredientsList: [
-            "Połowa drobiu z bazy (zamiennik: pierś z kurczaka) + połowa ryżu basmati (zamiennik: parboiled/jaśminowy)",
+            "550 g filetu z uda kurczaka/indyka — na 2 dni, połowa na jutro (zamiennik: pierś z kurczaka)",
+            "240 g suchego ryżu basmati — na 2 dni, połowa na jutro (zamiennik: parboiled/jaśminowy)",
             "1,5 średniej cukinii (zamiennik: papryka lub brokuł)",
             "2 ząbki czosnku (cienko pokrojone)",
             "1 cytryna (sok + starta skórka)",
@@ -663,8 +633,8 @@ window.KUCHNIA_DATA = {
           badge: "Z Marceliną · Baza z lodówki",
           tagline: "Głęboki, słodko-pikantny sos pomidorowy dzięki karmelizacji koncentratu na dnie patelni.",
           gordonTip: "Zanim wlejesz passatę, wrzuć na dno patelni łyżkę koncentratu pomidorowego i przesmaż ją na gorąco przez 60 sekund, aż lekko ściemnieje i nabierze słodyczy — znika surowa kwaśność pomidorów z butelki!",
+          fromFridge: "Druga połowa usmażonego wczoraj drobiu (~275 g) + druga połowa schłodzonego ryżu basmati",
           ingredientsList: [
-            "Druga połowa drobiu i schłodzony ryż basmati z wczoraj",
             "1 cebula żółta + 2 czerwone papryki",
             "1 ząbek czosnku",
             "1 czubata łyżka koncentratu pomidorowego (30 g)",
@@ -702,20 +672,21 @@ window.KUCHNIA_DATA = {
         basePrep: {
           title: "Baza na 2 dni (robiona w Dniu 1 · 1 garnek + 1 patelnia)",
           steps: [
-            "240 g ryżu basmati ugotować luzem w garnku osolonej wody (11–12 min) — połowa na dziś, połowa do lodówki na jutro (po brokule lub w tym samym garnku przed brokułem).",
-            "550 g filetu z uda kurczaka/indyka pokroić w równe kawałki, oprószyć pieprzem (ostrożnie z solą w Dniu 1 przez sos sojowy) i obsmażyć na złoto na 1 łyżce oliwy (6–7 min). Połowę odłożyć na jutro."
+            "Ugotuj 240 g ryżu basmati luzem w garnku osolonej wody (11–12 min) i odcedź. Połowę zostaw na dziś, drugą połowę po wystygnięciu schowaj do lodówki na jutro.",
+            "Pokrój 550 g filetu z uda kurczaka/indyka, oprósz pieprzem (ostrożnie z solą przez sos sojowy) i obsmaż na złoto na 1 łyżce oliwy EVOO (6–7 min). Połowę odłóż do pojemnika na jutro, dzisiejszą połowę zostaw na patelni."
           ]
         },
         day1: {
           title: "Kurczak imbirowo-czosnkowy z brokułem",
           shortTitle: "Kurczak imbirowy",
           image: "assets/images/lunch-poultry-ginger.jpg",
-          time: "12 min",
+          time: "22 min",
           badge: "Z Marceliną · Dzień bazy",
           tagline: "Chrupiący brokuł, aromat świeżego imbiru, czosnku i limonki z sezamem.",
           gordonTip: "Świeżo starty imbir i czosnek wrzucaj na patelnię na ostatnie 30 sekund przed końcem! W wysokiej temperaturze czosnek błyskawicznie się przypala i gorzknieje, a krótki kontakt z gorącą patelnią uwalnia czysty aromat.",
           ingredientsList: [
-            "Połowa drobiu z bazy (zamiennik: pierś z kurczaka) + połowa ryżu basmati (zamiennik: jaśminowy/parboiled)",
+            "550 g filetu z uda kurczaka/indyka — na 2 dni, połowa na jutro (zamiennik: pierś z kurczaka)",
+            "240 g suchego ryżu basmati — na 2 dni, połowa na jutro (zamiennik: jaśminowy/parboiled)",
             "1 świeży brokuł (zamiennik: świeży kalafior lub cukinia)",
             "15 g świeżego imbiru (zamiennik: 1/2 łyżeczki mielonego)",
             "2 ząbki czosnku (starte lub drobno posiekane)",
@@ -738,19 +709,19 @@ window.KUCHNIA_DATA = {
           badge: "Z Marceliną · Baza z lodówki",
           tagline: "Kremowe curry bez tłustego mleka kokosowego — pełnia smaku i niskie nasycone pod ApoB.",
           gordonTip: "Jogurt grecki 2% wmieszaj DOPIERO PO ZDJĘCIU PATELNI Z OGNIA i po odczekaniu 30 sekund! W przeciwnym razie białko zetnie się w grudki zamiast stworzyć gładki, kremowy sos curry.",
+          fromFridge: "Druga połowa usmażonego wczoraj drobiu (~275 g) + druga połowa schłodzonego ryżu basmati",
           ingredientsList: [
-            "Druga połowa drobiu i schłodzony ryż basmati z wczoraj",
             "1 cebula żółta + 1,5 czerwonej papryki",
             "10 g świeżego imbiru (zamiennik: 1/2 łyżeczki mielonego) + 1 ząbek czosnku",
             "1 łyżeczka przyprawy curry + 20 g koncentratu pomidorowego",
-            "80 g świeżego szpinaku baby (zamiennik: rukola lub cukinia)",
+            "90 g mrożonego szpinaku w liściach (2–3 kostki; zamiennik: świeży szpinak baby lub cukinia)",
             "140 g jogurtu greckiego 2% (zamiennik: Skyr z 2 łyżkami wody)",
             "Sok z 1 limonki (zamiennik: zwykła cytryna) + 1/2 pęczka świeżej kolendry (zamiennik: natka pietruszki)"
           ],
           steps: [
             "Na 1 łyżce oliwy EVOO podsmaż pokrojoną cebulę i paprykę przez 4–5 min.",
             "Dodaj starty imbir, czosnek, przyprawę curry i koncentrat pomidorowy — praż 45 sek., aż przyprawy rozkwitną.",
-            "Dorzuć wczorajszego drobia, 3 łyżki wody i szpinak baby; duś 2 min, aż mięso będzie gorące, a szpinak zwiędnie.",
+            "Dorzuć wczorajszego drobia, 2 łyżki wody i mrożony szpinak; duś 3 min, aż szpinak się rozmrozi, a mięso będzie gorące.",
             "Zdejmij patelnię z ognia na 30 sek., wmieszaj 140 g jogurtu greckiego 2%, sok z limonki, sól jodowaną oraz kolendrę; podaj ze schłodzonym ryżem."
           ],
           oliveOilTip: "+ 1–2 łyżki oliwy Extra Virgin wlewane na zimno na mój talerz"
@@ -766,7 +737,7 @@ window.KUCHNIA_DATA = {
           { id: "onion", qty: 1 },
           { id: "red-pepper", qty: 1.5 },
           { id: "tomato-paste", qty: 20 },
-          { id: "baby-spinach", qty: 80 },
+          { id: "frozen-spinach", qty: 90 },
           { id: "greek-yogurt-2", qty: 140 },
           { id: "cilantro", qty: 0.5 },
           { id: "soy-sauce", qty: 2 },
@@ -785,20 +756,21 @@ window.KUCHNIA_DATA = {
         basePrep: {
           title: "Baza na 2 dni (robiona w Dniu 3 · 1 garnek + 1 patelnia)",
           steps: [
-            "1 kg ziemniaków obrać, pokroić w równą kostkę i ugotować w osolonej wodzie (15–18 min — mają być miękkie, ale nie rozpadać się na papkę). Połowa na dziś, połowa po wystygnięciu do lodówki na jutro (skrobia oporna!).",
-            "550 g chudej wołowiny mielonej (<10% tł.) położyć na bardzo gorącej patelni z 1 łyżką oliwy i NIE MIESZAĆ przez pierwsze 3 minuty, żeby złapała głęboką karmelizację (reakcja Maillarda). Dopiero potem rozdrobnić łopatką, dodać sól, pieprz, 2 ząbki czosnku i tymianek (razem ~8 min). Połowę odłożyć na jutro."
+            "Obierz 1 kg ziemniaków, pokrój w równą kostkę i ugotuj w osolonej wodzie (15–18 min, nie na papkę). Połowę zostaw na dziś, drugą połowę po wystygnięciu schowaj do lodówki na jutro (skrobia oporna).",
+            "Na bardzo gorącą patelnię z 1 łyżką oliwy EVOO wrzuć 550 g chudej wołowiny mielonej (<10% tł.) i NIE MIESZAJ przez pierwsze 3 minuty, żeby złapała głęboką karmelizację. Potem rozdrobnij łopatką, dodaj sól, pieprz, 2 ząbki czosnku i tymianek (razem ~8 min). Połowę odłóż na jutro."
           ]
         },
         day1: {
           title: "Karmelizowana wołowina z ziemniakami, brokułem i kiszonką",
           shortTitle: "Wołowina klasyczna",
           image: "assets/images/lunch-beef-classic.jpg",
-          time: "20 min",
+          time: "25 min",
           badge: "Z Marceliną · Dzień bazy",
           tagline: "Głęboko zrumieniona wołowina, ziemniaki z koperkiem, chrupiący brokuł z cytryną i kiszonka.",
           gordonTip: "Najczęstszy błąd z mieloną wołowiną to ciągłe mieszanie od pierwszej sekundy — mięso puszcza wodę i się gotuje zamiast smażyć. Daj mu 3 minuty spokoju na bardzo gorącej patelni: brązowa skórka to czysty smak.",
           ingredientsList: [
-            "Połowa karmelizowanej wołowiny z bazy (zamiennik: mielone z indyka <7% tł.) + połowa ziemniaków",
+            "550 g chudej wołowiny mielonej <10% tł. — na 2 dni, połowa na jutro (zamiennik: mielone z indyka <7% tł.)",
+            "1 kg ziemniaków — na 2 dni, połowa na jutro",
             "1 świeży brokuł (zamiennik: świeży kalafior lub cukinia)",
             "250 g kapusty kiszonej (zamiennik: ogórki kiszone)",
             "1/2 pęczka świeżego koperku (zamiennik: natka pietruszki)",
@@ -820,8 +792,8 @@ window.KUCHNIA_DATA = {
           badge: "Z Marceliną · Baza z lodówki",
           tagline: "Schłodzone ziemniaki podsmażone na złoto jak hash + rześki sos z jogurtu 2%, koperku i cytryny.",
           gordonTip: "Zimne ziemniaki z lodówki są dużo jędrniejsze od świeżych — po wrzuceniu na patelnię z łyżką oliwy błyskawicznie łapią chrupiącą skórkę! Skórka z cytryny w sosie czosnkowym zamienia zwykły jogurt w restauracyjny dip.",
+          fromFridge: "Druga połowa usmażonej wczoraj wołowiny (~275 g) + druga połowa schłodzonych ziemniaków",
           ingredientsList: [
-            "Druga połowa wołowiny i schłodzone ziemniaki z wczoraj",
             "1 świeży brokuł (zamiennik: świeży kalafior lub cukinia)",
             "Sos: 250 g jogurtu greckiego 2% (zamiennik: Skyr z łyżką wody), 2 ząbki czosnku, cytryna, koperek, sól jodowana, pieprz",
             "1 łyżka oliwy Extra Virgin na patelnię + 1 łyżka na talerz"
@@ -854,20 +826,21 @@ window.KUCHNIA_DATA = {
         basePrep: {
           title: "Baza na 2 dni (robiona w Dniu 3 · 1 garnek + 1 patelnia)",
           steps: [
-            "1 kg ziemniaków obrać, pokroić w kostkę, ugotować w osolonej wodzie (15–18 min). Połowa na dziś, połowa do lodówki na jutro (skrobia oporna).",
-            "550 g chudej wołowiny mielonej (<10% tł.) mocno zrumienić na 1 łyżce oliwy EVOO (3 min bez mieszania, potem rozbić i doprawić solą, pieprzem oraz 2 ząbkami czosnku — razem ~8 min). Połowę odłożyć na jutro."
+            "Obierz 1 kg ziemniaków, pokrój w kostkę i ugotuj w osolonej wodzie (15–18 min). Połowę zostaw na dziś, drugą połowę po wystygnięciu schowaj do lodówki na jutro (skrobia oporna).",
+            "Na bardzo gorącej patelni z 1 łyżką oliwy EVOO mocno zrumień 550 g chudej wołowiny mielonej (<10% tł.) — 3 min bez mieszania, potem rozbij i dopraw solą, pieprzem oraz 2 ząbkami czosnku (razem ~8 min). Połowę odłóż na jutro, dzisiejszą połowę zostaw na patelni."
           ]
         },
         day1: {
           title: "Szybkie Ragù wołowe z marchewką i ziołami",
           shortTitle: "Ragù wołowe",
           image: "assets/images/lunch-beef-ragu.jpg",
-          time: "18 min",
+          time: "25 min",
           badge: "Z Marceliną · Dzień bazy",
           tagline: "Głębia długoduszonego ragù w 8 minut — dzięki tartej marchewce, koncentratowi i balsamicznemu.",
           gordonTip: "Łyżeczka octu balsamicznego i drobno starta marchewka dodana do karmelizowanego koncentratu dają ekspresowemu ragù bogactwo i lekko słodkawą głębię, jak gdyby dusiło się przez godzinę.",
           ingredientsList: [
-            "Połowa wołowiny z bazy (zamiennik: mielone z indyka <7% tł.) + połowa ziemniaków",
+            "550 g chudej wołowiny mielonej <10% tł. — na 2 dni, połowa na jutro (zamiennik: mielone z indyka <7% tł.)",
+            "1 kg ziemniaków — na 2 dni, połowa na jutro",
             "1 cebula żółta + 1 starta marchewka (na drobnych oczkach)",
             "30 g koncentratu pomidorowego + 300 g passaty (zamiennik: pomidory krojone z puszki)",
             "1 łyżeczka octu balsamicznego (zamiennik: ocet jabłkowy lub sok z cytryny) + oregano/bazylia",
@@ -889,8 +862,8 @@ window.KUCHNIA_DATA = {
           badge: "Z Marceliną · Baza z lodówki",
           tagline: "Złote ziemniaki z cukinią i oregano kontra lodowate, gęste tzatziki z ogórka i koperku.",
           gordonTip: "Starty ogórek do tzatziki ZAWSZE odciśnij mocno w dłoniach lub przez ręcznik papierowy! Bez tego woda z ogórka rozrzedzi jogurt grecki 2% w wodnistą zupę.",
+          fromFridge: "Druga połowa usmażonej wczoraj wołowiny (~275 g) + druga połowa schłodzonych ziemniaków",
           ingredientsList: [
-            "Druga połowa wołowiny i schłodzone ziemniaki z wczoraj",
             "1,5 średniej cukinii (zamiennik: papryka lub brokuł)",
             "1 łyżeczka oregano, sok i skórka z 1/2 cytryny",
             "Tzatziki: 220 g jogurtu greckiego 2% (zamiennik: gęsty jogurt 0–2% lub Skyr), 1/2 ogórka, czosnek, koperek, sól jodowana, pieprz"
@@ -927,20 +900,21 @@ window.KUCHNIA_DATA = {
         basePrep: {
           title: "Baza na 2 dni (robiona w Dniu 3 · 1 garnek + 1 patelnia)",
           steps: [
-            "240 g suchej kaszy gryczanej przepłukać i ugotować luzem w garnku osolonej wody (ok. 13–14 min, jak ryż, nie na rozgotowaną breję); zachować 60 ml wody z gotowania. Połowa na dziś, połowa do lodówki na jutro (skrobia oporna).",
-            "550 g chudej wołowiny mielonej (<10% tł.) zrumienić na 1 łyżce oliwy (3 min bez mieszania!), potem rozdrobnić z solą, pieprzem i 2 ząbkami czosnku (~8 min). Połowę odłożyć na jutro."
+            "Przepłucz 240 g suchej kaszy gryczanej i ugotuj luzem w garnku osolonej wody (13–14 min, nie na breję). Przed odcedzeniem zachowaj 60 ml wody z gotowania. Połowę zostaw na dziś, drugą połowę po wystygnięciu schowaj do lodówki na jutro.",
+            "Zrumień 550 g chudej wołowiny mielonej (<10% tł.) na 1 łyżce oliwy EVOO (3 min bez mieszania!), potem rozdrobnij z solą, pieprzem i 2 ząbkami czosnku (~8 min). Połowę odłóż na jutro, dzisiejszą połowę przełóż na chwilę na talerz."
           ]
         },
         day1: {
           title: "Wołowina z karmelizowanymi pieczarkami, tymiankiem i kiszonką",
           shortTitle: "Wołowina z pieczarkami",
           image: "assets/images/lunch-beef-mushrooms.jpg",
-          time: "18 min",
+          time: "25 min",
           badge: "Z Marceliną · Dzień bazy",
           tagline: "Ziemisty aromat palonej gryki, mocno przyrumienione brązowe pieczarki z tymiankiem i kiszonka.",
           gordonTip: "Pieczarki wrzuć na patelnię bez soli dopiero po wyjęciu wołowiny na bok, a na koniec wlej chlust gorącej wody z gotowania kaszy gryczanej — błyskawicznie zdeglazujesz całe dno pełne smaku umami.",
           ingredientsList: [
-            "Połowa wołowiny z bazy (zamiennik: mielone z indyka <7% tł.) + połowa kaszy gryczanej (zamiennik: pęczak/bulgur/ryż)",
+            "550 g chudej wołowiny mielonej <10% tł. — na 2 dni, połowa na jutro (zamiennik: mielone z indyka <7% tł.)",
+            "240 g suchej kaszy gryczanej — na 2 dni, połowa na jutro (zamiennik: pęczak/bulgur/ryż)",
             "250 g pieczarek brązowych (zamiennik: zwykłe białe pieczarki)",
             "1 cebula żółta + 1/2 łyżeczki tymianku (zamiennik: zioła prowansalskie)",
             "Ok. 60 ml wody z gotowania kaszy",
@@ -960,19 +934,19 @@ window.KUCHNIA_DATA = {
           image: "assets/images/lunch-beef-pepper.jpg",
           time: "12 min",
           badge: "Z Marceliną · Baza z lodówki",
-          tagline: "Słodycz opalanej papryki, wędzony aromat kuminu, świeży szpinak i chłodny jogurt ze szczypiorkiem.",
-          gordonTip: "Kilka kropel świeżej cytryny na zwiędnięty szpinak tuż przed końcem otwiera smak całego dania i sprawia, że wędzona papryka nie wydaje się ciężka.",
+          tagline: "Słodycz opalanej papryki, wędzony aromat kuminu, szpinak i chłodny jogurt ze szczypiorkiem.",
+          gordonTip: "Kilka kropel świeżej cytryny na szpinak tuż przed końcem otwiera smak całego dania i sprawia, że wędzona papryka nie wydaje się ciężka.",
+          fromFridge: "Druga połowa usmażonej wczoraj wołowiny (~275 g) + druga połowa schłodzonej kaszy gryczanej",
           ingredientsList: [
-            "Druga połowa wołowiny i schłodzona kasza gryczana z wczoraj",
             "2 czerwone papryki (w paski)",
-            "80 g świeżego szpinaku baby (zamiennik: rukola lub cukinia)",
+            "90 g mrożonego szpinaku w liściach (2–3 kostki; zamiennik: świeży szpinak baby lub cukinia)",
             "1 łyżeczka wędzonej papryki, 1/2 łyżeczki kuminu (zamiennik: słodka papryka + przyprawa gyros)",
             "Sok z 1/2 cytryny",
             "120 g jogurtu greckiego 2% (zamiennik: Skyr z łyżką wody) + szczypiorek"
           ],
           steps: [
             "Na 1 łyżce oliwy EVOO mocno podsmaż paski czerwonej papryki (4 min).",
-            "Wsyp wędzoną paprykę oraz kumin na 30 sek., dorzuć wczorajszą wołowinę, szpinak baby i 2 łyżki wody — mieszaj 2 min do zwiędnięcia szpinaku.",
+            "Wsyp wędzoną paprykę oraz kumin na 30 sek., dorzuć wczorajszą wołowinę i mrożony szpinak — mieszaj 3 min, aż szpinak się rozmrozi i odparuje nadmiar wody.",
             "Skrop sokiem z połowy cytryny, dopraw solą i pieprzem, podaj ze schłodzoną kaszą gryczaną oraz kleksem jogurtu greckiego 2% ze szczypiorkiem."
           ],
           oliveOilTip: "+ 1–2 łyżki oliwy Extra Virgin wlewane na zimno na mój talerz"
@@ -984,7 +958,7 @@ window.KUCHNIA_DATA = {
           { id: "onion", qty: 1 },
           { id: "sauerkraut", qty: 250 },
           { id: "red-pepper", qty: 2 },
-          { id: "baby-spinach", qty: 80 },
+          { id: "frozen-spinach", qty: 90 },
           { id: "garlic", qty: 2 },
           { id: "lemon", qty: 0.5 },
           { id: "greek-yogurt-2", qty: 120 },
@@ -1081,22 +1055,22 @@ window.KUCHNIA_DATA = {
       text: "Szklanka wody ze szczyptą soli jodowanej + czarna kawa (opcjonalnie 100–200 mg L-teaniny dla spokojnego skupienia)."
     },
     {
-      time: "10:00–10:30",
+      time: "11:00",
       title: "Śniadanie (rotacja A / B)",
       text: "Tylko dla mnie, w 2–8 minut. Dni 1 i 3: wariant A; Dni 2 i 4: wariant B. Kremowość daje zimny jogurt grecki 2% lub naturalny Skyr."
     },
     {
-      time: "12:00–15:00 (opcjonalnie)",
+      time: "14:00–14:30 (opcjonalnie)",
       title: "Przekąska przy spadku energii",
       text: "Garść orzechów włoskich (~25–30 g) — kalorie bez piku glikemii i wsparcie dla ApoB."
     },
     {
-      time: "16:00–16:30",
+      time: "16:15",
       title: "Obiad z Marceliną (blok 2-dniowy)",
       text: "1 patelnia + 1 garnek, podział ok. 60/40 lub 50/50. Połowa ryżu/ziemniaków/kaszy z Dnia 1 chłodzi się przez noc dla skrobi opornej. Na mój talerz zawsze 1–2 łyżki oliwy EVOO na zimno."
     },
     {
-      time: "19:30–20:00",
+      time: "19:00–19:30",
       title: "Wieczorny blender (~900 kcal w 3 min)",
       text: "Stały zestaw z kefirem, owsianką górską, WPC/WPI, pestkami dyni i owocami jagodowymi — przewidywalny wykres na MiniMed 780G przez całą noc."
     }
@@ -1119,11 +1093,199 @@ window.KUCHNIA_DATA = {
       timing: "Dodawana bezpośrednio do wieczornego blendera."
     },
     {
+      name: "Magnez (cytrynian)",
+      dose: "300–350 mg jonów Mg",
+      timing: "Wieczorem lub do posiłku (bez tlenku i węglanu)."
+    },
+    {
       name: "L-teanina (opcjonalnie)",
       dose: "100–200 mg",
       timing: "Rano do kawy przed blokiem głębokiej pracy."
     }
   ],
+
+  movement: {
+    title: "Ruch · Protokół Pareto 80/20",
+    subtitle: "Minimum skutecznej dawki pod serce (VO2max), mózg, stabilną glikemię 780G i bezpieczeństwo odcinka L5-S1 — bez codziennego reżimu.",
+    weeklyTargets: [
+      { id: "gym", label: "Siłownia (Medicover)", target: 2, optional: false, hint: "2× w tyg. · 50–55 min (Siła → Cardio)" },
+      { id: "mat", label: "Mata w domu (L5-S1)", target: 5, optional: false, hint: "Codziennie w dni bez siłowni · ~10 min" },
+      { id: "run", label: "Spokojny bieg", target: 2, optional: true, hint: "Opcjonalnie 1–2× · 15–25 min (gdy brak smogu)" }
+    ],
+    gymPlan: {
+      frequency: "2× w tygodniu (np. poniedziałek + czwartek albo wtorek + piątek, z 2–3 dniami przerwy)",
+      duration: "50–55 min na miejscu (+ ~30 min marszu tam i z powrotem)",
+      orderRule: "Zawsze w kolejności: NAJPIERW siła (30–35 min), POTEM cardio (15–20 min). W badaniach T1D (Yardley 2012) ogranicza to spadki glikemii w trakcie cardio i zmniejsza ryzyko nocnej hipoglikemii.",
+      bestWindows: [
+        "~9:00–10:15 (na czczo przed śniadaniem o 11:00 — minimalne IOB; min. 60 min po wstaniu z łóżka dla dysków L5-S1)",
+        "~14:00–15:30 (3 h po śniadaniu, powrót pieszo prosto na obiad o 16:15)",
+        "Unikaj mocnego HIIT po 18:30–19:00 (pogarsza REM/zasypianie i koliduje z bolusem na wieczorny blender)"
+      ],
+      strengthNote: "5 maszyn/ćwiczeń bezpiecznych dla L5-S1. Po 3 ciężkie serie × 8–12 powt. (1–2 powt. w zapasie). Przerwy ~90 s — łącznie 6 serii/partię tygodniowo (środek strefy Pareto wg Pelland 2026).",
+      strengthExercises: [
+        { name: "Wypychanie nóg na suwnicy (Leg press)", sets: "3 × 8–12", note: "Pilnuj, by dół pleców i miednica nie odrywały się od oparcia. Zamiennik: belt squat lub bułgary z hantlami." },
+        { name: "Wiosłowanie z podparciem klatki (Chest-supported row)", sets: "3 × 8–12", note: "Zero obciążenia osiowego i zgięcia L5-S1." },
+        { name: "Wyciskanie na maszynie siedząc (klatka)", sets: "3 × 8–12", note: "Zamiennik: wyciskanie hantli na ławce z podparciem." },
+        { name: "Ściąganie drążka wyciągu górnego do klatki", sets: "3 × 8–12", note: "Kontrolowany ruch bez szarpania lędźwiami." },
+        { name: "Uginanie nóg na maszynie (tył uda) lub Hip thrust", sets: "3 × 8–12", note: "Wzmacnia tylną taśmę i pośladki bez kompresji kręgosłupa." }
+      ],
+      cardioBlock: {
+        equipment: "Bieżnia — marsz pod górę (nachylenie 6–10%, nie przekraczaj 12%) LUB rower stacjonarny z wyprostowaną pozycją. BEZ ergometru wioślarskiego (wysokie ryzyko nawrotu bólu L5-S1).",
+        phases: [
+          { stage: "Tygodnie 1–2 (adaptacja i kalibracja 780G)", desc: "15–20 min żwawego marszu pod górę (6–9%) lub równego roweru — oddech przyspieszony, krótkie zdania." },
+          { stage: "Od 3. tygodnia (VO2max + BDNF)", desc: "Krótki HIIT (~20 min łącznie): start od 2×4 min mocno (85–90% wysiłku) + 3 min luźno pomiędzy; docelowo 3–4×4 min (20 min to sweet spot dla mózgu bez zjazdu kortyzolowego wg Li 2022)." },
+          { stage: "Zasada z bieganiem", desc: "Jeśli w danym tygodniu zrobisz 2 spokojne biegi na zewnątrz, na drugiej siłowni możesz odpuścić cardio i zrobić samą siłę w 35 min." }
+        ]
+      }
+    },
+    matPlan: {
+      frequency: "5× w tygodniu — codziennie w dni bez siłowni (~10 min)",
+      timingRule: "Nie rób maty w pierwszych 60 min po przebudzeniu (dyski L5-S1 są najbardziej uwodnione). Najlepiej ok. 10:30 lub w przerwie w pracy.",
+      exercises: [
+        { name: "Bird-dog", dose: "2 × 6 / strona (przytrzymanie 8 s)", note: "Neutralny kręgosłup, bez wyginania lędźwi." },
+        { name: "Side plank (deska bokiem)", dose: "2 × 20–30 s / strona", note: "Na start może być z kolan; izometryczna stabilizacja boczna." },
+        { name: "Dead bug (lub modified curl-up)", dose: "2 × 8 powoli", note: "Lędźwie stabilne przy macie." },
+        { name: "Mostek biodrowy z gumą (Glute bridge)", dose: "2 × 12–15", note: "Guma nad kolanami, mocny wyprost z pośladka bez przeprostu lędźwi." },
+        { name: "Rozciąganie zginaczy bioder (klęk jednonóż)", dose: "2 min łącznie", note: "Otwiera biodra po 8–10 h siedzenia." },
+        { name: "Dodatek 2×/tyg.: wznosy bokiem (hantle 5 kg)", dose: "2 × 12–15", note: "Tylko 2 dni w tygodniu (nie codziennie), blisko zmęczenia." }
+      ]
+    },
+    runningPlan: {
+      frequency: "1–2× w tygodniu (opcjonalnie, bez przymusu)",
+      duration: "15–25 min spokojnego truchtu (tempo konwersacyjne — nie sprint)",
+      rules: [
+        "Smog check (Kraków): biegasz tylko gdy Airly jest zielone/żółte i bez lodu. W smog odpuszczasz bez wyrzutów sumienia.",
+        "Okno niskiego IOB: przed śniadaniem o 11:00 albo ~14:30 przed obiadem — nigdy tuż po dużym posiłku.",
+        "Włącz Cel Tymczasowy 150 mg/dL na 60–90 min przed wyjściem."
+      ]
+    },
+    dailyHabits: [
+      "Brak wymuszonych «spacerów bez celu» — kroki wchodzą przy okazji (marsz na siłownię ~3 500–4 000 kroków, zakupy, wyjścia).",
+      "Przy komputerze: co 45–60 min wstań na 2 min (woda, krótkie przejście po mieszkaniu).",
+      "Po obiedzie (16:15): przez ~10 min nie siadaj od razu na fotel (ogarnięcie kuchni / przejście się — realnie ścina szczyt glukozy)."
+    ],
+    places: [
+      {
+        rank: "#1 Wybór bazowy",
+        name: "NATUR BALANCE",
+        address: "al. Słowackiego 64 (~1,1 km · ~15 min pieszo)",
+        terms: "Medicover FIT&more: siłownia bez dopłat i limitu czasu, pn–pt 6:30–22:30.",
+        note: "Najmniejsze tarcie logistyczne; 30 min marszu w obie strony załatwia rozgrzewkę i schłodzenie. Zweryfikować wyposażenie maszyn na 1. wizycie."
+      },
+      {
+        rank: "#2 Backup",
+        name: "Energym",
+        address: "ul. Wrocławska 28 (~1,7 km · ~20 min pieszo)",
+        terms: "Medicover FIT&more: siłownia (+ sauna) bez dopłat, pn–pt 6:00–22:00.",
+        note: "Pełnowymiarowa siłownia, jeśli Natur Balance okaże się za małe."
+      },
+      {
+        rank: "#3 Backup 24h",
+        name: "Atlantic Squash & Fitness",
+        address: "ul. Stradomska 15 (~1,8 km · ~22 min pieszo)",
+        terms: "Medicover FIT&more: siłownia (+ sauna) 24h, wejście QR, bez dopłat.",
+        note: "Opcja całodobowa (trasa przez Planty)."
+      },
+      {
+        rank: "Rezerwa (nie baza)",
+        name: "Kryta Pływalnia UEK",
+        address: "ul. Rakowicka 27 (~0,6 km · ~8 min pieszo)",
+        terms: "Medicover FIT&more: basen 45 min bez dopłat.",
+        note: "Tylko okazjonalnie (np. lato), wyłącznie kraul/grzbiet (NIE żabka!) i z ręcznym odpięciem + Suspend Delivery pompy 780G."
+      }
+    ],
+    excludedNote: "Świadomie odrzucone jako baza: obiekty >2 km pieszo zimą (zbyt duże tarcie), ergometr wioślarski i squash/badminton (wysokie ryzyko nawrotów L5-S1), sauna jako kryterium wyboru (słabe dowody ponad VO2max + przyspieszenie wchłaniania insuliny o +110% w T1D).",
+    pumpSafety: [
+      { label: "Cel Tymczasowy (150 mg/dL)", text: "Włącz 60 min przed wyjściem na siłownię (60–90 min przed biegiem); wyłącz ~15 min po powrocie. Jeśli w pierwszych 2 treningach glukoza podczas samej siły wyraźnie rośnie, przesuń start Celu Tymczasowego na moment rozpoczęcia lub przed cardio." },
+      { label: "Trening <2 h po posiłku", text: "Najpierw włącz Cel Tymczasowy, dopiero potem zmniejsz bolus posiłkowy o 25–33% (EASD/ISPAD 2024/2025)." },
+      { label: "Przed wyjściem <126 mg/dL", text: "Zjedz 10 g szybkich węglowodanów i NIE wpisuj ich do kalkulatora bolusa SmartGuard." },
+      { label: "Po HIIT / biegu", text: "Zwróć uwagę na opóźnioną wrażliwość insulinową przez 12–24 h (pierwsza noc)." },
+      { label: "Przeciwwskazanie", text: "Nie trenuj przy glikemii >270 mg/dL z ketonami >1,5 mmol/L." }
+    ]
+  },
+
+  knowledgeBase: {
+    updatedAt: "2026-12-15",
+    title: "Baza wiedzy · Zdrowie (Pareto 80/20)",
+    subtitle: "Kompletne założenia diety, ruchu, rytmu dnia i bezpieczników — jedno źródło prawdy dla codziennych decyzji i okresowej kontroli (Muse AI).",
+    markdownUrl: "zdrowie.md",
+    profileItems: [
+      { label: "Parametry", value: "25 lat · 182 cm / 68 kg · cel ~2500 kcal i ~135 g białka/dzień (utrzymanie wagi, bez chudnięcia)" },
+      { label: "Tryb pracy", value: "Praca przy komputerze (8–10 h siedzenia) · wysoki priorytet niskiego tarcia i prostoty" },
+      { label: "Priorytety", value: "Długowieczność, zdrowe serce i naczynia (ApoB/LDL, VO2max), funkcje wykonawcze, koncentracja i energia, przewidywalna glikemia" },
+      { label: "Kontekst medyczny", value: "Cukrzyca typu 1 (MiniMed 780G + Guardian 4) · profilaktyka odcinka lędźwiowego L5-S1" },
+      { label: "Zasoby", value: "Kraków (okolice Galerii Krakowskiej, dojścia pieszo) · Medicover Sport FIT&more (2×/tyg.) · w domu mata, hantle 5 kg, gumy oporowe · mała zamrażarka" }
+    ],
+    pillars: [
+      {
+        id: "diet",
+        tag: "Filar 1 · Żywienie",
+        title: "Dieta i naczynia (ApoB / LDL / 780G)",
+        summary: "80% efektu robi 5 nienegocjowalnych zasad — warzywa (np. cukinia, brokuł, papryka) są wymiennym tłem.",
+        points: [
+          "Ochrona ApoB/LDL: niskie tłuszcze nasycone (brak masła i wieprzowiny, jogurt grecki 2% zamiast 10%, Skyr naturalny, chuda wołowina <10% tł.), oliwa Extra Virgin na zimno + beta-glukany z płatków owsianych górskich i mielonego siemienia lnianego.",
+          "Przewidywalna glikemia pod 780G: węgle o niższym IG (ryż basmati luzem bez woreczków, ziemniaki, gryka, owoce jagodowe), chłodzenie połowy ryżu/ziemniaków/kaszy przez noc dla skrobi opornej.",
+          "~135 g białka/dzień z chudych źródeł + ~900 kcal wieczornego blendera (stały skład o 19:00–19:30 dla spokojnej nocy na pompie).",
+          "Utrzymanie 68 kg bez zapchania: gęste kalorie płynne i oliwa EVOO (1–2 łyżki na talerz), prostota 1 patelnia + 1 garnek, brak serka wiejskiego, zwykła sól jodowana, mała zamrażarka (tylko owoce jagodowe i mrożony szpinak w liściach)."
+        ]
+      },
+      {
+        id: "movement",
+        tag: "Filar 2 · Ruch Pareto",
+        title: "Ruch Pareto i twarde dowody",
+        summary: "Największy skok zdrowia leży między zerem a naszym minimum (~2,5 h dedykowanego wysiłku + ruch codzienny), dając ~70–80% zwrotu.",
+        points: [
+          "Siła + cardio razem: w dużych kohortach redukcja śmiertelności ogólnej i CVD sięga 37–46% (Zhao 2020, Momma 2022, Zhang 2026).",
+          "Trening siłowy: 5–10 serii ułamkowych na partię tygodniowo to strefa Pareto (Pelland 2026); 2×/tyg. po 3 serie na 5 maszynach zamyka ten próg bezpiecznie.",
+          "VO2max i cardio: VO2max jest najsilniejszym modyfikowalnym predyktorem przeżycia (Mandsager 2018, Kokkinos 2022). Przy małym budżecie czasu krótki HIIT wygrywa z wielogodzinną Strefą 2 (Storoschuk 2025).",
+          "Mózg i glikemia: 20 min ruchu/HIIT podnosi BDNF i kontrolę hamującą na 30–80 min (Li 2022, metaanalizy 2025–2026), a brak przerw >48 h podtrzymuje wrażliwość GLUT4 i chroni L5-S1 (codzienna krótka mata)."
+        ]
+      },
+      {
+        id: "rhythm",
+        tag: "Filar 3 · Rytm i sen",
+        title: "Rytm dnia, sen i suplementacja",
+        summary: "Powtarzalny rozkład posiłków i skromna, oparta na dowodach suplementacja bez zbędnych stosów.",
+        points: [
+          "Posiłki: rano woda ze szczyptą soli jodowanej + kawa; 11:00 śniadanie; opcjonalnie 14:00–14:30 garść orzechów włoskich; 16:15 wspólny obiad; 19:00–19:30 wieczorny blender.",
+          "Sen: cel min. 7 godzin; brak mocnego HIIT później niż 3–4 h przed snem (Stutz 2019, Leota 2025).",
+          "Stałe suplementy (5 pozycji): Witamina D3 (2000 IU), Omega-3 (1000–2000 mg EPA+DHA), Kreatyna monohydrat (5 g do blendera), Magnez cytrynian (300–350 mg jonów Mg), opcjonalnie L-teanina (100–200 mg do porannej kawy)."
+        ]
+      },
+      {
+        id: "guardrails",
+        tag: "Filar 4 · Bezpieczniki",
+        title: "Bezpieczniki: MiniMed 780G i L5-S1",
+        summary: "Reguły zmniejszające ryzyko hipoglikemii oraz nawrotu dyskopatii przy pracy siedzącej.",
+        points: [
+          "MiniMed 780G: kolejność Siła → Cardio (Yardley 2012), Cel Tymczasowy 150 mg/dL na 60–90 min przed ruchem tlenowym, redukcja bolusa 25–33% przy ruchu <2 h po posiłku, <126 mg/dL → 10 g CHO bez wpisywania do SmartGuard.",
+          "Basen i sauna nie są bazą: sauna przyspiesza wchłanianie IOB o +110%, a oba wymagają odpinania pompy i Suspend Delivery (brak pętli i ryzyko utraty łączności Guardian 4).",
+          "Odcinek L5-S1: maszyny z podparciem bez ciężkiego obciążenia osiowego, mata co najmniej 60 min po wstaniu z łóżka; wykluczone: ergometr wioślarski, squash/badminton i pływanie żabką."
+        ]
+      },
+      {
+        id: "checkups",
+        tag: "Filar 5 · Profilaktyka",
+        title: "Profilaktyka i badania okresowe",
+        summary: "Protokół kontrolny wykonywany rano na czczo (7:00–9:30), na zdrowo i nie dzień po ciężkiej siłowni.",
+        points: [
+          "Tarczyca (szczególnie przy T1D): TSH, fT4, fT3 oraz przeciwciała anty-TPO i anty-TG.",
+          "Wątroba i nerki: ALT, AST, GGTP, bilirubina, kreatynina + eGFR oraz ACR w moczu (albumina/kreatynina).",
+          "Naczynia i lipidy: pełny lipidogram (LDL, HDL, TG) + ApoB + jednorazowo w życiu Lp(a).",
+          "Wyrównanie i mikroskładniki: HbA1c, witamina D 25(OH)D, ferrytyna, witamina B12."
+        ]
+      }
+    ],
+    museAuditChecklist: [
+      { area: "Siłownia (Medicover)", target: "2× / tydzień", question: "Czy weszły 2 sesje siłowe (5 maszyn bezpiecznych dla L5-S1 + cardio po sile)?" },
+      { area: "Mata w domu (L5-S1)", target: "4–5× / tydzień", question: "Ile dni bez siłowni zrobiłeś ~10 min stabilizacji na macie (>60 min po przebudzeniu)?" },
+      { area: "Bieg i przerwy od biurka", target: "1–2× bieg (gdy brak smogu) + przerwy", question: "Czy weszły 1–2 spokojne biegi (przy dobrym Airly), wstawanie od kompa co ~60 min i 10 min bez siedzenia po obiedzie?" },
+      { area: "Kalorie i rytm posiłków", target: "11:00 / 16:15 / 19:00–19:30", question: "Czy utrzymujesz wagę (~68 kg), wieczorny blender ~900 kcal i 1–2 łyżki oliwy EVOO na talerz?" },
+      { area: "Glikemia (MiniMed 780G)", target: "Stabilność bez ostrych hipo", question: "Czy włączałeś Temp Target 150 mg/dL przed wysiłkiem i jak wyglądały noce po dniach z HIIT lub biegiem?" },
+      { area: "Sen i regeneracja", target: "Min. 7 h snu", question: "Czy spałeś min. 7 h i unikałeś mocnego wysiłku po 18:30–19:00?" },
+      { area: "Suplementy bazowe", target: "Codziennie", question: "Czy weszły D3 (2000 IU), Omega-3 (do tłustego posiłku), kreatyna (5 g do blendera) i magnez?" }
+    ]
+  },
 
   defaultSelection: {
     breakfastA: "eggs-ramsay",
