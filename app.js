@@ -117,14 +117,6 @@
     return typeof iso === "string" && /^\d{4}-\d{2}-\d{2}$/.test(iso);
   }
 
-  function getMondayISO(iso) {
-    const d = parseISO(isValidISO(iso) ? iso : getTodayISO());
-    const jsDay = d.getDay();
-    const mondayOffset = (jsDay + 6) % 7;
-    d.setDate(d.getDate() - mondayOffset);
-    return formatISO(d);
-  }
-
   function formatDateShortPL(iso) {
     const d = parseISO(iso);
     return `${d.getDate()} ${MONTHS_PL_SHORT[d.getMonth()]}`;
@@ -212,29 +204,6 @@
     }
   }
 
-  function sanitizeBooleanSlots(raw, len) {
-    const arr = Array.isArray(raw) ? raw : [];
-    const out = [];
-    for (let i = 0; i < len; i++) {
-      out.push(Boolean(arr[i]));
-    }
-    return out;
-  }
-
-  function sanitizeMovementLog(raw) {
-    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
-    const out = {};
-    for (const [weekKey, val] of Object.entries(raw)) {
-      if (!isValidISO(weekKey) || !val || typeof val !== "object") continue;
-      out[weekKey] = {
-        gym: sanitizeBooleanSlots(val.gym, 2),
-        mat: sanitizeBooleanSlots(val.mat, 5),
-        run: sanitizeBooleanSlots(val.run, 2)
-      };
-    }
-    return out;
-  }
-
   function loadState() {
     const today = getTodayISO();
     const raw = readRawStorage();
@@ -297,8 +266,7 @@
             selectedDate,
             activeShoppingCycleId,
             startShift14Applied,
-            cycles,
-            movementLog: sanitizeMovementLog(parsed.movementLog)
+            cycles
           };
           if (migrated) {
             writeStorage(loadedState);
@@ -318,8 +286,7 @@
       selectedDate: initialStart,
       activeShoppingCycleId: initialCycle.id,
       startShift14Applied: true,
-      cycles: [initialCycle],
-      movementLog: {}
+      cycles: [initialCycle]
     };
     writeStorage(initialState);
     return initialState;
@@ -346,27 +313,6 @@
 
   let shoppingSearch = "";
   let shoppingHideChecked = false;
-  let movementWeekOffset = 0;
-
-  function getMovementWeekRecord(weekISO) {
-    if (!state.movementLog || typeof state.movementLog !== "object") {
-      state.movementLog = {};
-    }
-    if (!state.movementLog[weekISO]) {
-      state.movementLog[weekISO] = {
-        gym: [false, false],
-        mat: [false, false, false, false, false],
-        run: [false, false]
-      };
-    } else {
-      state.movementLog[weekISO] = {
-        gym: sanitizeBooleanSlots(state.movementLog[weekISO].gym, 2),
-        mat: sanitizeBooleanSlots(state.movementLog[weekISO].mat, 5),
-        run: sanitizeBooleanSlots(state.movementLog[weekISO].run, 2)
-      };
-    }
-    return state.movementLog[weekISO];
-  }
 
   function saveState() {
     writeStorage(state);
@@ -2518,11 +2464,6 @@
     const mov = DATA.movement;
     if (!mov) return;
 
-    const currentMonday = getMondayISO(getTodayISO());
-    const activeWeekISO = addDaysISO(currentMonday, movementWeekOffset * 7);
-    const activeWeekEndISO = addDaysISO(activeWeekISO, 6);
-    const weekRecord = getMovementWeekRecord(activeWeekISO);
-
     const header = el(
       "header",
       { className: "section-header" },
@@ -2531,67 +2472,14 @@
         null,
         el("h1", null, mov.title),
         el("p", { className: "section-subtitle" }, mov.subtitle)
-      ),
-      el(
-        "div",
-        { className: "week-nav-bar" },
-        el(
-          "button",
-          {
-            type: "button",
-            className: "icon-btn",
-            "aria-label": "Poprzedni tydzień",
-            onClick: () => {
-              movementWeekOffset -= 1;
-              renderMovementView();
-            }
-          },
-          "‹"
-        ),
-        el(
-          "span",
-          { className: "week-range-label" },
-          `${formatDateShortPL(activeWeekISO)} – ${formatDateShortPL(activeWeekEndISO)}`
-        ),
-        movementWeekOffset !== 0
-          ? el(
-              "button",
-              {
-                type: "button",
-                className: "text-btn",
-                onClick: () => {
-                  movementWeekOffset = 0;
-                  renderMovementView();
-                }
-              },
-              "Ten tydzień"
-            )
-          : null,
-        el(
-          "button",
-          {
-            type: "button",
-            className: "icon-btn",
-            "aria-label": "Następny tydzień",
-            onClick: () => {
-              movementWeekOffset += 1;
-              renderMovementView();
-            }
-          },
-          "›"
-        )
       )
     );
 
-    const trackerCards = (mov.weeklyTargets || []).map((targetSpec) => {
-      const slots = weekRecord[targetSpec.id] || [];
-      const doneCount = slots.filter(Boolean).length;
-      const isComplete = doneCount >= targetSpec.target;
-
-      return el(
+    const summaryCards = (mov.weeklyTargets || []).map((targetSpec) =>
+      el(
         "div",
         {
-          className: `tracker-card${targetSpec.optional ? " is-optional" : ""}${isComplete ? " is-complete" : ""}`
+          className: `tracker-card${targetSpec.optional ? " is-optional" : ""}`
         },
         el(
           "div",
@@ -2605,36 +2493,13 @@
           el(
             "span",
             { className: "tracker-counter" },
-            `${doneCount} / ${targetSpec.target}`
-          )
-        ),
-        el(
-          "div",
-          { className: "tracker-slots", role: "group", "aria-label": targetSpec.label },
-          slots.map((checked, idx) =>
-            el(
-              "button",
-              {
-                type: "button",
-                className: `slot-btn${checked ? " is-done" : ""}`,
-                "aria-pressed": checked ? "true" : "false",
-                "aria-label": `${targetSpec.label} — sesja ${idx + 1}`,
-                onClick: () => {
-                  const rec = getMovementWeekRecord(activeWeekISO);
-                  rec[targetSpec.id][idx] = !rec[targetSpec.id][idx];
-                  saveState();
-                  renderMovementView();
-                }
-              },
-              el("span", { className: "slot-check", "aria-hidden": "true" }, checked ? "✓" : ""),
-              el("span", null, `#${idx + 1}`)
-            )
+            targetSpec.optional ? "1–2× / tydz. (opc.)" : `${targetSpec.target}× / tydz.`
           )
         )
-      );
-    });
+      )
+    );
 
-    const trackerGrid = el("section", { className: "tracker-grid" }, trackerCards);
+    const trackerGrid = el("section", { className: "tracker-grid" }, summaryCards);
 
     const gym = mov.gymPlan;
     const gymCard = el(

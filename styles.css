@@ -1611,24 +1611,6 @@ dialog::backdrop {
   font-size: 0.96rem;
 }
 
-.week-nav-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.week-range-label {
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 0.86rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
 .tracker-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1646,12 +1628,7 @@ dialog::backdrop {
   min-inline-size: 0;
 }
 
-.tracker-card.is-complete {
-  border-color: var(--sage);
-  background: var(--sage-soft);
-}
-
-.tracker-card.is-optional:not(.is-complete) {
+.tracker-card.is-optional {
   background: var(--surface-subtle);
 }
 
@@ -1683,55 +1660,6 @@ dialog::backdrop {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-.tracker-card.is-complete .tracker-counter {
-  background: var(--sage);
-  border-color: var(--sage);
-  color: var(--sage-ink);
-}
-
-.tracker-slots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.slot-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-  min-block-size: 38px;
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 0.84rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.slot-btn:hover {
-  border-color: var(--accent);
-}
-
-.slot-btn.is-done {
-  background: var(--sage);
-  border-color: var(--sage);
-  color: var(--sage-ink);
-}
-
-.slot-check {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 16px;
-  block-size: 16px;
-  border-radius: 4px;
-  border: 1px solid currentColor;
-  font-size: 0.72rem;
-  line-height: 1;
 }
 
 .movement-grid {
