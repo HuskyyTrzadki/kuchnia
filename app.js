@@ -5,7 +5,7 @@
   if (!DATA) return;
 
   const STORAGE_KEY = "kuchnia_state_v2";
-  const VALID_VIEWS = ["calendar", "planner", "shopping", "movement", "knowledge"];
+  const VALID_VIEWS = ["diet", "shopping", "movement", "knowledge"];
 
   const AISLE_ORDER = [
     "Mięso",
@@ -16,125 +16,12 @@
     "Sprawdź w domu"
   ];
 
-  const MONTHS_PL_NOMINATIVE = [
-    "Styczeń",
-    "Luty",
-    "Marzec",
-    "Kwiecień",
-    "Maj",
-    "Czerwiec",
-    "Lipiec",
-    "Sierpień",
-    "Wrzesień",
-    "Październik",
-    "Listopad",
-    "Grudzień"
-  ];
-
-  const MONTHS_PL_GENITIVE = [
-    "stycznia",
-    "lutego",
-    "marca",
-    "kwietnia",
-    "maja",
-    "czerwca",
-    "lipca",
-    "sierpnia",
-    "września",
-    "października",
-    "listopada",
-    "grudnia"
-  ];
-
-  const MONTHS_PL_SHORT = [
-    "sty",
-    "lut",
-    "mar",
-    "kwi",
-    "maj",
-    "cze",
-    "lip",
-    "sie",
-    "wrz",
-    "paź",
-    "lis",
-    "gru"
-  ];
-
-  const WEEKDAYS_PL_LONG = [
-    "niedziela",
-    "poniedziałek",
-    "wtorek",
-    "środa",
-    "czwartek",
-    "piątek",
-    "sobota"
-  ];
-
-  const WEEKDAYS_PL_SHORT = ["nd", "pn", "wt", "śr", "cz", "pt", "sb"];
-  const CAL_WEEKDAYS = ["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"];
-
   const THEME_CYCLE = ["auto", "light", "dark"];
   const THEME_META = {
     auto: { icon: "◐", label: "Auto", aria: "Motyw: automatyczny (kliknij, aby zmienić)" },
     light: { icon: "☀", label: "Jasny", aria: "Motyw: jasny (kliknij, aby zmienić)" },
     dark: { icon: "☾", label: "Ciemny", aria: "Motyw: ciemny (kliknij, aby zmienić)" }
   };
-
-  // --- Date helpers (strictly local time) ---
-  function pad2(n) {
-    return String(n).padStart(2, "0");
-  }
-
-  function formatISO(date) {
-    return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
-  }
-
-  function getTodayISO() {
-    return formatISO(new Date());
-  }
-
-  function parseISO(iso) {
-    if (typeof iso !== "string") return new Date();
-    const parts = iso.split("-").map(Number);
-    if (parts.length !== 3 || parts.some(Number.isNaN)) return new Date();
-    return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
-  }
-
-  function addDaysISO(iso, days) {
-    const d = parseISO(iso);
-    d.setDate(d.getDate() + days);
-    return formatISO(d);
-  }
-
-  function diffDaysISO(startISO, endISO) {
-    const a = parseISO(startISO);
-    const b = parseISO(endISO);
-    return Math.round((b.getTime() - a.getTime()) / 86400000);
-  }
-
-  function isValidISO(iso) {
-    return typeof iso === "string" && /^\d{4}-\d{2}-\d{2}$/.test(iso);
-  }
-
-  function formatDateShortPL(iso) {
-    const d = parseISO(iso);
-    return `${d.getDate()} ${MONTHS_PL_SHORT[d.getMonth()]}`;
-  }
-
-  function formatDateWithWeekdayShortPL(iso) {
-    const d = parseISO(iso);
-    return `${WEEKDAYS_PL_SHORT[d.getDay()]}, ${d.getDate()} ${MONTHS_PL_SHORT[d.getMonth()]}`;
-  }
-
-  function formatDateLongPL(iso) {
-    const d = parseISO(iso);
-    return `${WEEKDAYS_PL_LONG[d.getDay()]}, ${d.getDate()} ${MONTHS_PL_GENITIVE[d.getMonth()]} ${d.getFullYear()}`;
-  }
-
-  function formatMonthYearPL(year, monthIndex) {
-    return `${MONTHS_PL_NOMINATIVE[monthIndex]} ${year}`;
-  }
 
   // --- Data lookups ---
   function getBreakfast(id) {
@@ -176,14 +63,30 @@
     return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
   }
 
-  function createCycle(startDate, selection) {
+  function sanitizeCustomItems(rawItems) {
+    if (!Array.isArray(rawItems)) return [];
+    return rawItems
+      .filter((item) => item && typeof item.name === "string" && item.name.trim())
+      .map((item) => ({
+        id: typeof item.id === "string" && item.id ? item.id : generateId("item"),
+        name: item.name.trim(),
+        amount: typeof item.amount === "string" ? item.amount.trim() : "",
+        checked: Boolean(item.checked)
+      }));
+  }
+
+  function sanitizePlan(rawPlan) {
+    const raw = rawPlan && typeof rawPlan === "object" ? rawPlan : {};
+    const dayNum = Number(raw.activeDay);
+    const activeDay = Number.isInteger(dayNum) && dayNum >= 0 && dayNum <= 3 ? dayNum : 0;
     return {
-      id: generateId("cycle"),
-      startDate: isValidISO(startDate) ? startDate : getTodayISO(),
-      createdAt: getTodayISO(),
-      selection: normalizeSelection(selection),
-      checkedIngredients: {},
-      customItems: []
+      selection: normalizeSelection(raw.selection),
+      activeDay,
+      checkedIngredients:
+        raw.checkedIngredients && typeof raw.checkedIngredients === "object" && !Array.isArray(raw.checkedIngredients)
+          ? raw.checkedIngredients
+          : {},
+      customItems: sanitizeCustomItems(raw.customItems)
     };
   }
 
@@ -205,111 +108,67 @@
   }
 
   function loadState() {
-    const today = getTodayISO();
     const raw = readRawStorage();
     if (raw !== null) {
       try {
         const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object" && Array.isArray(parsed.cycles)) {
-          const cycles = parsed.cycles
-            .filter((c) => c && typeof c === "object" && isValidISO(c.startDate))
-            .map((c) => ({
-              id: typeof c.id === "string" && c.id ? c.id : generateId("cycle"),
-              startDate: c.startDate,
-              createdAt: isValidISO(c.createdAt) ? c.createdAt : today,
-              selection: normalizeSelection(c.selection),
-              checkedIngredients:
-                c.checkedIngredients && typeof c.checkedIngredients === "object"
-                  ? c.checkedIngredients
-                  : {},
-              customItems: Array.isArray(c.customItems)
-                ? c.customItems
-                    .filter((item) => item && typeof item.name === "string" && item.name.trim())
-                    .map((item) => ({
-                      id: typeof item.id === "string" && item.id ? item.id : generateId("item"),
-                      name: item.name.trim(),
-                      amount: typeof item.amount === "string" ? item.amount.trim() : "",
-                      checked: Boolean(item.checked)
-                    }))
-                : []
-            }))
-            .sort((a, b) => a.startDate.localeCompare(b.startDate));
-
+        if (parsed && typeof parsed === "object") {
           const theme = THEME_CYCLE.includes(parsed.theme) ? parsed.theme : "auto";
-          const view = VALID_VIEWS.includes(parsed.view)
-            ? parsed.view
-            : "calendar";
-          let selectedDate = isValidISO(parsed.selectedDate) ? parsed.selectedDate : today;
-          const activeExists = cycles.some((c) => c.id === parsed.activeShoppingCycleId);
-          const activeShoppingCycleId = activeExists
-            ? parsed.activeShoppingCycleId
-            : cycles[0]
-              ? cycles[0].id
-              : null;
-
-          let startShift14Applied = Boolean(parsed.startShift14Applied);
-          let migrated = false;
-          if (!startShift14Applied) {
-            if (cycles.length === 1 && cycles[0].startDate === "2026-12-13") {
-              cycles[0].startDate = "2026-12-14";
-              if (selectedDate === "2026-12-13") {
-                selectedDate = "2026-12-14";
-              }
-            }
-            startShift14Applied = true;
-            migrated = true;
+          let view = "diet";
+          if (VALID_VIEWS.includes(parsed.view)) {
+            view = parsed.view;
+          } else if (parsed.view === "calendar" || parsed.view === "planner") {
+            view = "diet";
           }
 
-          const loadedState = {
-            theme,
-            view,
-            selectedDate,
-            activeShoppingCycleId,
-            startShift14Applied,
-            cycles
-          };
-          if (migrated) {
-            writeStorage(loadedState);
+          if (parsed.plan && typeof parsed.plan === "object") {
+            return {
+              theme,
+              view,
+              plan: sanitizePlan(parsed.plan)
+            };
           }
-          return loadedState;
+
+          if (Array.isArray(parsed.cycles)) {
+            const legacySource =
+              parsed.cycles.find((c) => c && c.id === parsed.activeShoppingCycleId) ||
+              parsed.cycles[parsed.cycles.length - 1] ||
+              null;
+            const migratedState = {
+              theme,
+              view,
+              plan: sanitizePlan(
+                legacySource
+                  ? {
+                      selection: legacySource.selection,
+                      activeDay: 0,
+                      checkedIngredients: legacySource.checkedIngredients,
+                      customItems: legacySource.customItems
+                    }
+                  : null
+              )
+            };
+            writeStorage(migratedState);
+            return migratedState;
+          }
         }
       } catch {
         // Corrupted JSON falls back to initial seed
       }
     }
 
-    const initialStart = addDaysISO(today, 1);
-    const initialCycle = createCycle(initialStart, DATA.defaultSelection);
     const initialState = {
       theme: "auto",
-      view: "calendar",
-      selectedDate: initialStart,
-      activeShoppingCycleId: initialCycle.id,
-      startShift14Applied: true,
-      cycles: [initialCycle]
+      view: "diet",
+      plan: sanitizePlan(null)
     };
     writeStorage(initialState);
     return initialState;
   }
 
   const state = loadState();
-  const initialSelectedObj = parseISO(state.selectedDate);
-  let calendarMonth = {
-    year: initialSelectedObj.getFullYear(),
-    monthIndex: initialSelectedObj.getMonth()
-  };
-
-  function getSuggestedNextStartDate() {
-    if (!state.cycles || state.cycles.length === 0) return getTodayISO();
-    const sorted = [...state.cycles].sort((a, b) => a.startDate.localeCompare(b.startDate));
-    const last = sorted[sorted.length - 1];
-    return addDaysISO(last.startDate, 4);
-  }
-
-  let plannerDraft = {
-    startDate: getSuggestedNextStartDate(),
-    selection: normalizeSelection(DATA.defaultSelection)
-  };
+  let isEditingPlan = false;
+  let plannerDraft = normalizeSelection(state.plan.selection);
 
   let shoppingSearch = "";
   let shoppingHideChecked = false;
@@ -318,22 +177,9 @@
     writeStorage(state);
   }
 
-  // --- Cycle mapping ---
-  function getCycleForDate(isoDate) {
-    for (const cycle of state.cycles) {
-      const endISO = addDaysISO(cycle.startDate, 3);
-      if (isoDate >= cycle.startDate && isoDate <= endISO) {
-        return {
-          cycle,
-          dayIndex: diffDaysISO(cycle.startDate, isoDate)
-        };
-      }
-    }
-    return null;
-  }
-
-  function getMealsForCycleDay(cycle, dayIndex) {
-    const sel = cycle.selection;
+  // --- Day meal mapping ---
+  function getMealsForDay(plan, dayIndex) {
+    const sel = plan.selection;
     const breakfast =
       dayIndex === 0 || dayIndex === 2
         ? getBreakfast(sel.breakfastA)
@@ -354,14 +200,6 @@
       proteinKind: useBeef ? "beef" : "poultry",
       blender
     };
-  }
-
-  function getActiveShoppingCycle() {
-    if (state.cycles.length === 0) return null;
-    return (
-      state.cycles.find((c) => c.id === state.activeShoppingCycleId) ||
-      state.cycles[0]
-    );
   }
 
   // --- DOM helpers ---
@@ -564,8 +402,7 @@
       btnRhythm: document.getElementById("btn-rhythm"),
       navButtons: Array.from(document.querySelectorAll(".nav-btn[data-view]")),
       navShoppingBadge: document.getElementById("nav-shopping-badge"),
-      viewCalendar: document.getElementById("view-calendar"),
-      viewPlanner: document.getElementById("view-planner"),
+      viewDiet: document.getElementById("view-diet"),
       viewShopping: document.getElementById("view-shopping"),
       viewMovement: document.getElementById("view-movement"),
       viewKnowledge: document.getElementById("view-knowledge"),
@@ -974,8 +811,7 @@
     }
 
     if (dom.navShoppingBadge) {
-      const activeCycle = getActiveShoppingCycle();
-      const remaining = getRemainingShoppingCount(activeCycle);
+      const remaining = getRemainingShoppingCount(state.plan);
       if (remaining > 0) {
         dom.navShoppingBadge.textContent = String(remaining);
         dom.navShoppingBadge.removeAttribute("hidden");
@@ -990,177 +826,11 @@
     if (!VALID_VIEWS.includes(view)) return;
     state.view = view;
     saveState();
-    const imported = importCycleFromUrl();
+    const imported = importPlanFromUrl();
     renderAll();
     if (imported) {
-      showToast(
-        `Zaimportowano cykl (${formatDateShortPL(imported.startDate)} – ${formatDateShortPL(addDaysISO(imported.startDate, 3))})!`
-      );
+      showToast("Zaimportowano aktywny zestaw 4-dniowy!");
     }
-  }
-
-  // --- Calendar View ---
-  function buildCalendarMonthGrid() {
-    const { year, monthIndex } = calendarMonth;
-    const firstOfMonth = new Date(year, monthIndex, 1, 12, 0, 0, 0);
-    const jsDay = firstOfMonth.getDay();
-    const mondayOffset = (jsDay + 6) % 7;
-    const gridStart = new Date(year, monthIndex, 1 - mondayOffset, 12, 0, 0, 0);
-    const todayISO = getTodayISO();
-
-    const cells = [];
-    for (let i = 0; i < 42; i++) {
-      const cellDate = new Date(
-        gridStart.getFullYear(),
-        gridStart.getMonth(),
-        gridStart.getDate() + i,
-        12,
-        0,
-        0,
-        0
-      );
-      const iso = formatISO(cellDate);
-      const isOutside = cellDate.getMonth() !== monthIndex;
-      const cycleInfo = getCycleForDate(iso);
-
-      const classes = ["cal-cell"];
-      if (isOutside) classes.push("is-outside");
-      if (iso === todayISO) classes.push("is-today");
-      if (iso === state.selectedDate) classes.push("is-selected");
-      if (cycleInfo) {
-        classes.push("is-in-cycle");
-        if (cycleInfo.dayIndex === 0) classes.push("is-cycle-start");
-        if (cycleInfo.dayIndex === 3) classes.push("is-cycle-end");
-      }
-
-      cells.push(
-        el(
-          "button",
-          {
-            type: "button",
-            className: classes.join(" "),
-            "aria-label": formatDateLongPL(iso),
-            "aria-pressed": iso === state.selectedDate ? "true" : "false",
-            onClick: () => {
-              state.selectedDate = iso;
-              if (isOutside) {
-                calendarMonth = {
-                  year: cellDate.getFullYear(),
-                  monthIndex: cellDate.getMonth()
-                };
-              }
-              if (cycleInfo) {
-                state.activeShoppingCycleId = cycleInfo.cycle.id;
-              }
-              saveState();
-              renderCalendarView();
-              updateNavAndBadge();
-            }
-          },
-          el("span", null, String(cellDate.getDate())),
-          cycleInfo ? el("span", { className: "cal-dot", "aria-hidden": "true" }) : null
-        )
-      );
-    }
-    return cells;
-  }
-
-  function renderSavedCyclesCard() {
-    const activeCycleInfo = getCycleForDate(state.selectedDate);
-    const activeId = activeCycleInfo ? activeCycleInfo.cycle.id : state.activeShoppingCycleId;
-
-    const listContent =
-      state.cycles.length === 0
-        ? el("p", { className: "step-meta" }, "Brak zapisanych cykli. Kliknij dzień w kalendarzu, aby zaplanować 4 dni.")
-        : el(
-            "div",
-            { className: "cycles-list" },
-            state.cycles.map((cycle) => {
-              const endISO = addDaysISO(cycle.startDate, 3);
-              const isActive = cycle.id === activeId;
-              const poultry = getPoultryBlock(cycle.selection.poultryBlock);
-              const beef = getBeefBlock(cycle.selection.beefBlock);
-              return el(
-                "div",
-                { className: isActive ? "cycle-item is-active" : "cycle-item" },
-                el(
-                  "div",
-                  null,
-                  el(
-                    "strong",
-                    null,
-                    `${formatDateShortPL(cycle.startDate)} – ${formatDateShortPL(endISO)}`
-                  ),
-                  el(
-                    "div",
-                    { className: "step-meta" },
-                    `${poultry.title} · ${beef.title}`
-                  )
-                ),
-                el(
-                  "div",
-                  { style: "display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem;" },
-                  el(
-                    "button",
-                    {
-                      type: "button",
-                      className: "text-btn",
-                      onClick: () => {
-                        state.selectedDate = cycle.startDate;
-                        state.activeShoppingCycleId = cycle.id;
-                        const d = parseISO(cycle.startDate);
-                        calendarMonth = { year: d.getFullYear(), monthIndex: d.getMonth() };
-                        saveState();
-                        renderCalendarView();
-                        updateNavAndBadge();
-                      }
-                    },
-                    "Pokaż"
-                  ),
-                  el(
-                    "button",
-                    {
-                      type: "button",
-                      className: "text-btn",
-                      onClick: () => {
-                        plannerDraft = {
-                          startDate: getSuggestedNextStartDate(),
-                          selection: normalizeSelection(cycle.selection)
-                        };
-                        switchView("planner");
-                      }
-                    },
-                    "Powtórz ten cykl"
-                  ),
-                  el(
-                    "button",
-                    {
-                      type: "button",
-                      className: "text-btn-danger",
-                      onClick: () => {
-                        state.cycles = state.cycles.filter((c) => c.id !== cycle.id);
-                        if (state.activeShoppingCycleId === cycle.id) {
-                          state.activeShoppingCycleId = state.cycles[0] ? state.cycles[0].id : null;
-                        }
-                        saveState();
-                        renderCalendarView();
-                        updateNavAndBadge();
-                        showToast(`Usunięto plan (${formatDateShortPL(cycle.startDate)} – ${formatDateShortPL(endISO)}).`);
-                      }
-                    },
-                    "Usuń"
-                  )
-                )
-              );
-            })
-          );
-
-    return el(
-      "section",
-      { className: "cycles-card" },
-      el("h3", null, "Zapisane cykle 4-dniowe"),
-      listContent
-    );
   }
 
   function renderMealCard(kicker, meal, options = {}) {
@@ -1207,251 +877,42 @@
     );
   }
 
-  function renderDayStage() {
-    const cycleInfo = getCycleForDate(state.selectedDate);
-
-    if (!cycleInfo) {
-      return el(
-        "div",
-        { className: "day-stage" },
-        el(
-          "div",
-          { className: "empty-day-card" },
-          el("div", { className: "meal-kicker" }, formatDateLongPL(state.selectedDate)),
-          el("h2", { className: "dish-title" }, "Ten dzień nie ma jeszcze planu"),
-          el(
-            "p",
-            null,
-            "Ułóż nowy blok 4-dniowy: wybierz 2 śniadania na zmianę, 1 blok drobiowy, 1 blok wołowy oraz wieczorny blender."
-          ),
-          el(
-            "button",
-            {
-              type: "button",
-              className: "btn-primary",
-              onClick: () => {
-                plannerDraft = {
-                  startDate: state.selectedDate,
-                  selection: normalizeSelection(DATA.defaultSelection)
-                };
-                switchView("planner");
-              }
-            },
-            `Zaplanuj 4 dni od ${formatDateShortPL(state.selectedDate)}`
-          )
-        )
-      );
-    }
-
-    const { cycle, dayIndex } = cycleInfo;
-    const meals = getMealsForCycleDay(cycle, dayIndex);
-    const nextCycleStart = addDaysISO(cycle.startDate, 4);
-
-    const pills = [0, 1, 2, 3].map((idx) => {
-      const dISO = addDaysISO(cycle.startDate, idx);
-      const isActive = idx === dayIndex;
-      return el(
-        "button",
-        {
-          type: "button",
-          className: isActive ? "cycle-day-pill is-active" : "cycle-day-pill",
-          onClick: () => {
-            state.selectedDate = dISO;
-            const d = parseISO(dISO);
-            calendarMonth = { year: d.getFullYear(), monthIndex: d.getMonth() };
-            saveState();
-            renderCalendarView();
-          }
-        },
-        el("strong", null, `Dzień ${idx + 1}`),
-        el("span", null, formatDateWithWeekdayShortPL(dISO))
-      );
-    });
-
-    const cycleStrip = el(
-      "div",
-      { className: "cycle-strip" },
-      el("div", { className: "cycle-day-pills" }, pills),
-      el(
-        "div",
-        { className: "stage-actions" },
-        el(
-          "button",
-          {
-            type: "button",
-            className: "ghost-btn",
-            onClick: () => {
-              state.activeShoppingCycleId = cycle.id;
-              switchView("shopping");
-            }
-          },
-          "Lista zakupów"
-        ),
-        el(
-          "button",
-          {
-            type: "button",
-            className: "ghost-btn",
-            onClick: () => {
-              plannerDraft = {
-                startDate: nextCycleStart,
-                selection: normalizeSelection(cycle.selection)
-              };
-              switchView("planner");
-            }
-          },
-          "Zaplanuj kolejne 4 dni"
-        )
-      )
-    );
-
-    const lunchKicker = `Obiad · ${meals.proteinKind === "beef" ? "Wołowina <10%" : "Drób"} · ${
-      meals.isBlockDay1 ? "Dzień 1 z 2 (gotujesz bazę)" : "Dzień 2 z 2 (z lodówki)"
-    }`;
-
-    const feed = el(
-      "div",
-      { className: "meals-feed" },
-      renderMealCard(`Śniadanie · ${formatDateLongPL(state.selectedDate)}`, meals.breakfast, {
-        isHero: true
-      }),
-      renderMealCard(lunchKicker, meals.lunchDay, {
-        isLunch: true,
-        isBlockDay1: meals.isBlockDay1,
-        basePrep: meals.lunchBlock.basePrep
-      }),
-      renderMealCard(`Wieczorny blender · ${meals.blender.kcal || "~900 kcal"}`, meals.blender)
-    );
-
-    return el("div", { className: "day-stage" }, cycleStrip, feed);
-  }
-
-  function renderCalendarView() {
-    if (!dom.viewCalendar) return;
-    clearNode(dom.viewCalendar);
-
-    const calendarCard = el(
-      "section",
-      { className: "calendar-card" },
-      el(
-        "div",
-        { className: "cal-header" },
-        el(
-          "h2",
-          { className: "cal-month-title" },
-          formatMonthYearPL(calendarMonth.year, calendarMonth.monthIndex)
-        ),
-        el(
-          "div",
-          { className: "cal-nav-group" },
-          el(
-            "button",
-            {
-              type: "button",
-              className: "cal-nav-btn",
-              "aria-label": "Poprzedni miesiąc",
-              onClick: () => {
-                const d = new Date(calendarMonth.year, calendarMonth.monthIndex - 1, 1, 12, 0, 0, 0);
-                calendarMonth = { year: d.getFullYear(), monthIndex: d.getMonth() };
-                renderCalendarView();
-              }
-            },
-            "‹"
-          ),
-          el(
-            "button",
-            {
-              type: "button",
-              className: "cal-nav-btn",
-              onClick: () => {
-                const today = getTodayISO();
-                state.selectedDate = today;
-                const d = parseISO(today);
-                calendarMonth = { year: d.getFullYear(), monthIndex: d.getMonth() };
-                const cInfo = getCycleForDate(today);
-                if (cInfo) state.activeShoppingCycleId = cInfo.cycle.id;
-                saveState();
-                renderCalendarView();
-                updateNavAndBadge();
-              }
-            },
-            "Dzisiaj"
-          ),
-          el(
-            "button",
-            {
-              type: "button",
-              className: "cal-nav-btn",
-              "aria-label": "Następny miesiąc",
-              onClick: () => {
-                const d = new Date(calendarMonth.year, calendarMonth.monthIndex + 1, 1, 12, 0, 0, 0);
-                calendarMonth = { year: d.getFullYear(), monthIndex: d.getMonth() };
-                renderCalendarView();
-              }
-            },
-            "›"
-          )
-        )
-      ),
-      el(
-        "div",
-        { className: "cal-weekdays", "aria-hidden": "true" },
-        CAL_WEEKDAYS.map((wd) => el("span", null, wd))
-      ),
-      el("div", { className: "cal-grid" }, buildCalendarMonthGrid())
-    );
-
-    const sidebar = el("aside", { className: "calendar-sidebar" }, calendarCard, renderSavedCyclesCard());
-    const layout = el("div", { className: "calendar-layout" }, sidebar, renderDayStage());
-
-    dom.viewCalendar.appendChild(layout);
-  }
-
-  // --- Planner View ---
-  function getOverlappingCycles(startDate) {
-    const endDate = addDaysISO(startDate, 3);
-    return state.cycles.filter((c) => {
-      const cEnd = addDaysISO(c.startDate, 3);
-      return c.startDate <= endDate && startDate <= cEnd;
-    });
-  }
-
-  function renderPlannerView() {
-    if (!dom.viewPlanner) return;
-    clearNode(dom.viewPlanner);
-
-    const sel = plannerDraft.selection;
-    const endDate = addDaysISO(plannerDraft.startDate, 3);
-    const overlaps = getOverlappingCycles(plannerDraft.startDate);
+  // --- Diet View (Active 4-Day Set + Inline Configurator) ---
+  function renderPlanEditor() {
+    const sel = plannerDraft;
 
     const header = el(
       "div",
       { className: "planner-header" },
-      el("h1", null, "Ułóż plan na 4 dni"),
       el(
-        "p",
-        null,
-        "Wybierz 2 śniadania (na zmianę), 1 blok drobiowy (2 dni), 1 blok wołowy (2 dni) i wieczorny blender."
+        "div",
+        { className: "step-heading" },
+        el(
+          "div",
+          null,
+          el("h1", null, "Zmień aktywny zestaw (4 dni)"),
+          el(
+            "p",
+            null,
+            "Wybierz 2 śniadania (na zmianę), 1 blok drobiowy (2 dni), 1 blok wołowy (2 dni) i wieczorny blender — bez sztywnych dat."
+          )
+        ),
+        el(
+          "button",
+          {
+            type: "button",
+            className: "ghost-btn",
+            onClick: () => {
+              isEditingPlan = false;
+              renderDietView();
+            }
+          },
+          "← Wróć do posiłków"
+        )
       ),
       el(
         "div",
-        { className: "date-row" },
-        el(
-          "label",
-          { className: "swap-toggle-row" },
-          el("strong", null, "Data startu cyklu:"),
-          el("input", {
-            type: "date",
-            className: "date-input",
-            value: plannerDraft.startDate,
-            onChange: (e) => {
-              if (isValidISO(e.target.value)) {
-                plannerDraft.startDate = e.target.value;
-                renderPlannerView();
-              }
-            }
-          })
-        ),
+        { className: "swap-toggle-row" },
         el(
           "label",
           { className: "toggle-label" },
@@ -1460,7 +921,7 @@
             checked: sel.beefFirst,
             onChange: (e) => {
               sel.beefFirst = e.target.checked;
-              renderPlannerView();
+              renderDietView();
             }
           }),
           el("span", null, "Najpierw wołowina (Dni 1–2)")
@@ -1468,7 +929,6 @@
       )
     );
 
-    // Step 1: 4 Breakfasts
     const breakfastCards = DATA.breakfasts.map((b) => {
       const isA = sel.breakfastA === b.id;
       const isB = sel.breakfastB === b.id;
@@ -1484,16 +944,14 @@
           checked: isChecked,
           onChange: () => {
             if (b.id === sel.breakfastA || b.id === sel.breakfastB) {
-              // Keep 2 selected at all times; clicking an active card swaps Dni 1/3 <-> 2/4
               const tmp = sel.breakfastA;
               sel.breakfastA = sel.breakfastB;
               sel.breakfastB = tmp;
             } else {
-              // Slide queue: [selected[1], newId]
               sel.breakfastA = sel.breakfastB;
               sel.breakfastB = b.id;
             }
-            renderPlannerView();
+            renderDietView();
           }
         }),
         el("span", { className: "choice-check", "aria-hidden": "true" }),
@@ -1561,7 +1019,7 @@
               const tmp = sel.breakfastA;
               sel.breakfastA = sel.breakfastB;
               sel.breakfastB = tmp;
-              renderPlannerView();
+              renderDietView();
             }
           },
           "Zamień Dni 1/3 ↔ 2/4"
@@ -1583,7 +1041,7 @@
             checked: isChecked,
             onChange: () => {
               onSelect(block.id);
-              renderPlannerView();
+              renderDietView();
             }
           }),
           el("span", { className: "choice-check", "aria-hidden": "true" }),
@@ -1682,7 +1140,6 @@
       }
     );
 
-    // Step 4: Blenders
     const blenderCards = DATA.blenders.map((bl) => {
       const isChecked = bl.id === sel.blender;
       return el(
@@ -1695,7 +1152,7 @@
           checked: isChecked,
           onChange: () => {
             sel.blender = bl.id;
-            renderPlannerView();
+            renderDietView();
           }
         }),
         el("span", { className: "choice-check", "aria-hidden": "true" }),
@@ -1744,7 +1201,7 @@
           "div",
           null,
           el("h2", null, "4. Wieczorny blender"),
-          el("p", { className: "step-meta" }, "Na wszystkie 4 wieczory cyklu.")
+          el("p", { className: "step-meta" }, "Na wszystkie 4 wieczory zestawu.")
         )
       ),
       el("div", { className: "choice-grid" }, blenderCards)
@@ -1762,21 +1219,14 @@
       el(
         "div",
         { className: "planner-bar-summary" },
-        el(
-          "strong",
-          null,
-          `${formatDateShortPL(plannerDraft.startDate)} – ${formatDateShortPL(endDate)}`
-        ),
+        el("strong", null, "Aktywny zestaw 4-dniowy"),
         el(
           "span",
           { className: "step-meta" },
           `${bA.shortTitle || bA.title} / ${bB.shortTitle || bB.title} · ${
             sel.beefFirst ? `${bfBlock.title} → ${pBlock.title}` : `${pBlock.title} → ${bfBlock.title}`
           } · ${blObj.shortTitle || blObj.title}`
-        ),
-        overlaps.length > 0
-          ? el("span", { className: "planner-overlap-note" }, "Zastąpi istniejący plan w tych dniach")
-          : null
+        )
       ),
       el(
         "button",
@@ -1784,29 +1234,19 @@
           type: "button",
           className: "btn-primary",
           onClick: () => {
-            const newCycle = createCycle(plannerDraft.startDate, sel);
-            const overlapIds = new Set(getOverlappingCycles(newCycle.startDate).map((c) => c.id));
-            state.cycles = state.cycles
-              .filter((c) => !overlapIds.has(c.id))
-              .concat(newCycle)
-              .sort((a, b) => a.startDate.localeCompare(b.startDate));
-            state.selectedDate = newCycle.startDate;
-            state.activeShoppingCycleId = newCycle.id;
-            const d = parseISO(newCycle.startDate);
-            calendarMonth = { year: d.getFullYear(), monthIndex: d.getMonth() };
-            state.view = "calendar";
+            state.plan.selection = normalizeSelection(plannerDraft);
+            state.plan.activeDay = 0;
+            state.plan.checkedIngredients = {};
+            isEditingPlan = false;
             saveState();
             renderAll();
-            showToast(
-              `Zapisano plan na ${formatDateShortPL(newCycle.startDate)} – ${formatDateShortPL(addDaysISO(newCycle.startDate, 3))}.`,
-              {
-                label: "Przejdź do zakupów",
-                onClick: () => switchView("shopping")
-              }
-            );
+            showToast("Zapisano nowy zestaw 4-dniowy.", {
+              label: "Przejdź do zakupów",
+              onClick: () => switchView("shopping")
+            });
           }
         },
-        "Zapisz plan na 4 dni"
+        "Zapisz zestaw"
       )
     );
 
@@ -1820,7 +1260,94 @@
       plannerBar
     );
 
-    dom.viewPlanner.appendChild(shell);
+    dom.viewDiet.appendChild(shell);
+  }
+
+  function renderDietView() {
+    if (!dom.viewDiet) return;
+    clearNode(dom.viewDiet);
+
+    if (isEditingPlan) {
+      renderPlanEditor();
+      return;
+    }
+
+    const plan = state.plan;
+    const dayIndex = plan.activeDay;
+    const meals = getMealsForDay(plan, dayIndex);
+    const roleLabels = plan.selection.beefFirst
+      ? ["Wołowina · baza", "Wołowina · dzień 2", "Drób · baza", "Drób · dzień 2"]
+      : ["Drób · baza", "Drób · dzień 2", "Wołowina · baza", "Wołowina · dzień 2"];
+
+    const pills = [0, 1, 2, 3].map((idx) => {
+      const isActive = idx === dayIndex;
+      return el(
+        "button",
+        {
+          type: "button",
+          className: isActive ? "cycle-day-pill is-active" : "cycle-day-pill",
+          onClick: () => {
+            state.plan.activeDay = idx;
+            saveState();
+            renderDietView();
+          }
+        },
+        el("strong", null, `Dzień ${idx + 1}`),
+        el("span", null, roleLabels[idx])
+      );
+    });
+
+    const cycleStrip = el(
+      "div",
+      { className: "cycle-strip" },
+      el("div", { className: "cycle-day-pills" }, pills),
+      el(
+        "div",
+        { className: "stage-actions" },
+        el(
+          "button",
+          {
+            type: "button",
+            className: "ghost-btn",
+            onClick: () => {
+              plannerDraft = normalizeSelection(state.plan.selection);
+              isEditingPlan = true;
+              renderDietView();
+            }
+          },
+          "Zmień zestaw"
+        ),
+        el(
+          "button",
+          {
+            type: "button",
+            className: "ghost-btn",
+            onClick: () => switchView("shopping")
+          },
+          "Lista zakupów"
+        )
+      )
+    );
+
+    const lunchKicker = `Obiad · ${meals.proteinKind === "beef" ? "Wołowina <10%" : "Drób"} · ${
+      meals.isBlockDay1 ? "Dzień 1 z 2 (gotujesz bazę)" : "Dzień 2 z 2 (z lodówki)"
+    }`;
+
+    const feed = el(
+      "div",
+      { className: "meals-feed" },
+      renderMealCard(`Śniadanie · Dzień ${dayIndex + 1}`, meals.breakfast, {
+        isHero: true
+      }),
+      renderMealCard(lunchKicker, meals.lunchDay, {
+        isLunch: true,
+        isBlockDay1: meals.isBlockDay1,
+        basePrep: meals.lunchBlock.basePrep
+      }),
+      renderMealCard(`Wieczorny blender · ${meals.blender.kcal || "~900 kcal"}`, meals.blender)
+    );
+
+    dom.viewDiet.appendChild(el("div", { className: "diet-shell" }, cycleStrip, feed));
   }
 
   // --- Shopping View ---
@@ -1851,10 +1378,8 @@
     }
   }
 
-  function formatMissingListForClipboard(cycle, list) {
-    const startShort = formatDateShortPL(cycle.startDate);
-    const endShort = formatDateShortPL(addDaysISO(cycle.startDate, 3));
-    const lines = [`Zakupy Carrefour (${startShort} – ${endShort}):`];
+  function formatMissingListForClipboard(plan, list) {
+    const lines = ["Zakupy Carrefour (zestaw 4-dniowy):"];
 
     for (const aisle of list.aisles) {
       const missing = aisle.items.filter((i) => !i.checked);
@@ -1869,7 +1394,7 @@
       }
     }
 
-    const missingCustom = (cycle.customItems || []).filter((i) => !i.checked);
+    const missingCustom = (plan.customItems || []).filter((i) => !i.checked);
     if (missingCustom.length > 0) {
       lines.push("");
       lines.push("— Własne pozycje —");
@@ -1892,17 +1417,16 @@
     return lines.join("\n");
   }
 
-  function buildShareCycleUrl(cycle) {
-    if (!cycle) return null;
+  function buildSharePlanUrl(plan) {
+    if (!plan) return null;
     if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
       return null;
     }
-    const sel = normalizeSelection(cycle.selection);
+    const sel = normalizeSelection(plan.selection);
     const url = new URL(window.location.origin + window.location.pathname);
     url.searchParams.set(
       "plan",
       [
-        cycle.startDate,
         sel.breakfastA,
         sel.breakfastB,
         sel.poultryBlock,
@@ -1913,7 +1437,7 @@
     );
     url.searchParams.set("view", "shopping");
 
-    const custom = (cycle.customItems || [])
+    const custom = (plan.customItems || [])
       .filter((item) => item && item.name && !item.checked)
       .map((item) => ({ n: item.name, a: item.amount || "" }));
     if (custom.length > 0) {
@@ -1922,15 +1446,18 @@
     return url.toString();
   }
 
-  function importCycleFromUrl() {
+  function importPlanFromUrl() {
     const params = new URLSearchParams(window.location.search);
     const rawPlan = params.get("plan");
     if (!rawPlan) return null;
 
     const parts = rawPlan.split("|");
-    if (parts.length < 7) return null;
-    const [startDate, breakfastA, breakfastB, poultryBlock, beefBlock, blender, beefFirstFlag] = parts;
-    if (!isValidISO(startDate)) return null;
+    if (parts.length < 6) return null;
+    const offset = parts.length >= 7 ? 1 : 0;
+    const [breakfastA, breakfastB, poultryBlock, beefBlock, blender, beefFirstFlag] = parts.slice(
+      offset,
+      offset + 6
+    );
 
     const selection = normalizeSelection({
       breakfastA,
@@ -1961,30 +1488,24 @@
       }
     }
 
-    let target = state.cycles.find((c) => c.startDate === startDate);
-    if (target) {
-      target.selection = selection;
-      if (importedCustom.length > 0) {
-        const existingNames = new Set((target.customItems || []).map((i) => i.name.toLowerCase()));
-        if (!Array.isArray(target.customItems)) target.customItems = [];
-        for (const item of importedCustom) {
-          if (!existingNames.has(item.name.toLowerCase())) {
-            target.customItems.push(item);
-          }
+    state.plan.selection = selection;
+    state.plan.activeDay = 0;
+    state.plan.checkedIngredients = {};
+    if (importedCustom.length > 0) {
+      const existingNames = new Set((state.plan.customItems || []).map((i) => i.name.toLowerCase()));
+      if (!Array.isArray(state.plan.customItems)) state.plan.customItems = [];
+      for (const item of importedCustom) {
+        if (!existingNames.has(item.name.toLowerCase())) {
+          state.plan.customItems.push(item);
         }
       }
-    } else {
-      target = createCycle(startDate, selection);
-      target.customItems = importedCustom;
-      state.cycles.push(target);
-      state.cycles.sort((a, b) => a.startDate.localeCompare(b.startDate));
     }
 
-    state.activeShoppingCycleId = target.id;
-    state.selectedDate = target.startDate;
     const targetView = params.get("view");
-    if (["calendar", "planner", "shopping"].includes(targetView)) {
+    if (VALID_VIEWS.includes(targetView)) {
       state.view = targetView;
+    } else if (targetView === "calendar" || targetView === "planner") {
+      state.view = "diet";
     }
     saveState();
 
@@ -1994,40 +1515,14 @@
       // Ignoruj błędy historii
     }
 
-    return target;
+    return state.plan;
   }
 
   function renderShoppingView() {
     if (!dom.viewShopping) return;
     clearNode(dom.viewShopping);
 
-    const cycle = getActiveShoppingCycle();
-    if (!cycle) {
-      dom.viewShopping.appendChild(
-        el(
-          "div",
-          { className: "shopping-shell" },
-          el(
-            "div",
-            { className: "empty-state" },
-            el("p", null, "Brak zapisanych cykli — ułóż najpierw 4-dniowy plan w zakładce „Nowy plan”."),
-            el(
-              "button",
-              {
-                type: "button",
-                className: "btn-primary",
-                style: "margin-block-start: 1rem;",
-                onClick: () => switchView("planner")
-              },
-              "Przejdź do planera"
-            )
-          )
-        )
-      );
-      return;
-    }
-
-    state.activeShoppingCycleId = cycle.id;
+    const cycle = state.plan;
     const list = buildShoppingList(cycle);
     const customItems = cycle.customItems || [];
     const customChecked = customItems.filter((i) => i.checked).length;
@@ -2036,14 +1531,13 @@
     const checkedCount = list.checkedBuyCount + customChecked;
     const pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
 
-    const cycleOptions = state.cycles.map((c) => {
-      const label = `${formatDateShortPL(c.startDate)} – ${formatDateShortPL(addDaysISO(c.startDate, 3))}`;
-      return el(
-        "option",
-        { value: c.id, selected: c.id === cycle.id },
-        label
-      );
-    });
+    const bA = getBreakfast(cycle.selection.breakfastA);
+    const bB = getBreakfast(cycle.selection.breakfastB);
+    const poultry = getPoultryBlock(cycle.selection.poultryBlock);
+    const beef = getBeefBlock(cycle.selection.beefBlock);
+    const setSummary = `${poultry.title} + ${beef.title} · ${bA.shortTitle || bA.title} / ${
+      bB.shortTitle || bB.title
+    }`;
 
     const header = el(
       "div",
@@ -2051,20 +1545,24 @@
       el(
         "div",
         { style: "display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;" },
-        el("h1", null, "Lista zakupów · Carrefour"),
         el(
-          "select",
+          "div",
+          null,
+          el("h1", null, "Lista zakupów · Carrefour"),
+          el("p", { className: "step-meta" }, setSummary)
+        ),
+        el(
+          "button",
           {
-            className: "shopping-cycle-select",
-            "aria-label": "Wybierz cykl do zakupów",
-            onChange: (e) => {
-              state.activeShoppingCycleId = e.target.value;
-              saveState();
-              renderShoppingView();
-              updateNavAndBadge();
+            type: "button",
+            className: "ghost-btn",
+            onClick: () => {
+              plannerDraft = normalizeSelection(state.plan.selection);
+              isEditingPlan = true;
+              switchView("diet");
             }
           },
-          cycleOptions
+          "Zmień zestaw"
         )
       ),
       el(
@@ -2138,7 +1636,7 @@
           type: "button",
           className: "ghost-btn",
           onClick: async () => {
-            const shareUrl = buildShareCycleUrl(cycle);
+            const shareUrl = buildSharePlanUrl(cycle);
             if (!shareUrl) {
               showToast("Ten przycisk zadziała w wersji online (Vercel) — tutaj użyj „Kopiuj brakujące”.");
               return;
@@ -2914,10 +2412,8 @@
   function renderAll() {
     applyTheme();
     updateNavAndBadge();
-    if (state.view === "calendar") {
-      renderCalendarView();
-    } else if (state.view === "planner") {
-      renderPlannerView();
+    if (state.view === "diet") {
+      renderDietView();
     } else if (state.view === "shopping") {
       renderShoppingView();
     } else if (state.view === "movement") {
@@ -2943,22 +2439,17 @@
     for (const btn of dom.navButtons) {
       btn.addEventListener("click", () => {
         const targetView = btn.dataset.view;
-        if (targetView === "planner" && state.view !== "planner") {
-          plannerDraft = {
-            startDate: getSuggestedNextStartDate(),
-            selection: normalizeSelection(DATA.defaultSelection)
-          };
+        if (targetView === "diet") {
+          isEditingPlan = false;
         }
         switchView(targetView);
       });
     }
 
-    const imported = importCycleFromUrl();
+    const imported = importPlanFromUrl();
     renderAll();
     if (imported) {
-      showToast(
-        `Zaimportowano cykl (${formatDateShortPL(imported.startDate)} – ${formatDateShortPL(addDaysISO(imported.startDate, 3))})!`
-      );
+      showToast("Zaimportowano aktywny zestaw 4-dniowy!");
     }
   }
 

@@ -419,194 +419,14 @@ select {
 }
 
 /* ==========================================================================
-   5. Widok Kalendarza (.calendar-layout, .calendar-sidebar, .day-stage)
+   5. Widok Diety (.diet-shell, .cycle-strip, .cycle-day-pill)
    ========================================================================== */
 
-.calendar-layout {
-  display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  gap: 2rem;
-  align-items: start;
-}
-
-.calendar-sidebar {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.calendar-card,
-.cycles-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 1.15rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.cal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-block-end: 0.9rem;
-}
-
-.cal-month-title {
-  font-size: 1.15rem;
-  line-height: 1.2;
-  text-transform: capitalize;
-}
-
-.cal-nav-group {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.cal-nav-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-inline-size: 34px;
-  min-block-size: 34px;
-  padding: 0.25rem 0.55rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-subtle);
-  color: var(--text);
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.cal-nav-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent-text);
-}
-
-.cal-weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 2px;
-  margin-block-end: 0.35rem;
-  text-align: center;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 3px;
-}
-
-.cal-cell {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  min-block-size: 40px;
-  padding: 0.25rem;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--text);
-  font-size: 0.88rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-}
-
-.cal-cell:hover {
-  background: var(--surface-subtle);
-}
-
-.cal-cell.is-outside {
-  color: var(--muted);
-  opacity: 0.55;
-}
-
-.cal-cell.is-in-cycle {
-  background: var(--sage-soft);
-  color: var(--sage-text);
-  border-radius: 6px;
-}
-
-.cal-cell.is-cycle-start {
-  border-start-start-radius: 12px;
-  border-end-start-radius: 12px;
-  font-weight: 600;
-}
-
-.cal-cell.is-cycle-end {
-  border-start-end-radius: 12px;
-  border-end-end-radius: 12px;
-}
-
-.cal-cell.is-today {
-  border-color: var(--accent);
-  font-weight: 700;
-}
-
-.cal-cell.is-selected {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: var(--accent);
-  border-radius: 10px;
-  font-weight: 700;
-  box-shadow: var(--shadow-sm);
-}
-
-.cal-dot {
-  inline-size: 5px;
-  block-size: 5px;
-  border-radius: 999px;
-  background: var(--sage);
-}
-
-.cal-cell.is-selected .cal-dot {
-  background: var(--accent-ink);
-}
-
-/* Zapisane cykle */
-.cycles-card {
-  display: grid;
-  gap: 0.8rem;
-}
-
-.cycles-card h2,
-.cycles-card h3 {
-  font-size: 1.05rem;
-}
-
-.cycles-list {
-  display: grid;
-  gap: 0.55rem;
-}
-
-.cycle-item {
-  display: grid;
-  gap: 0.45rem;
-  padding: 0.75rem 0.85rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface-subtle);
-}
-
-.cycle-item.is-active {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-}
-
-/* Prawa kolumna dnia */
-.day-stage {
+.diet-shell {
   display: grid;
   gap: 1.35rem;
+  max-inline-size: 980px;
+  margin-inline: auto;
   min-inline-size: 0;
 }
 
@@ -661,21 +481,6 @@ select {
   align-items: center;
   gap: 0.5rem;
   margin-inline-start: auto;
-}
-
-.empty-day-card {
-  display: grid;
-  justify-items: start;
-  gap: 0.9rem;
-  padding: clamp(1.5rem, 1.1rem + 1.5vw, 2.5rem);
-  background: var(--surface);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-lg);
-}
-
-.empty-day-card p {
-  color: var(--muted);
-  max-inline-size: 52ch;
 }
 
 /* ==========================================================================
@@ -982,27 +787,6 @@ img.meal-photo {
   gap: 0.75rem 1.25rem;
 }
 
-.date-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.25rem;
-  padding: 1rem 1.15rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-}
-
-.date-input {
-  min-block-size: 42px;
-  padding: 0.45rem 0.8rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
-
 .choice-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1190,12 +974,6 @@ img.meal-photo {
   font-size: 0.9rem;
 }
 
-.planner-overlap-note {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--accent-text);
-}
-
 /* ==========================================================================
    8. Widok Zakupów (.shopping-shell, .aisles-grid, .shop-item, .pantry-card)
    ========================================================================== */
@@ -1213,17 +991,6 @@ img.meal-photo {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-}
-
-.shopping-cycle-select {
-  min-block-size: 42px;
-  padding: 0.45rem 0.85rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  color: var(--text);
-  font-weight: 600;
-  cursor: pointer;
 }
 
 .progress-track {
@@ -1945,11 +1712,6 @@ dialog::backdrop {
    ========================================================================== */
 
 @media (max-width: 960px) {
-  .calendar-layout {
-    grid-template-columns: 1fr;
-    gap: 1.35rem;
-  }
-
   .movement-grid,
   .kb-rhythm-split {
     grid-template-columns: 1fr;
@@ -1966,21 +1728,21 @@ dialog::backdrop {
     order: 3;
     inline-size: 100%;
     justify-content: space-between;
-    gap: 0.15rem;
+    gap: 0.2rem;
   }
 
   .nav-btn {
     flex: 1 1 auto;
-    padding-inline: 0.35rem;
-    font-size: 0.78rem;
-    gap: 0.25rem;
+    padding-inline: 0.45rem;
+    font-size: 0.84rem;
+    gap: 0.28rem;
   }
 
   .nav-badge {
-    min-inline-size: 1.15rem;
-    block-size: 1.15rem;
-    padding-inline: 0.28rem;
-    font-size: 0.68rem;
+    min-inline-size: 1.2rem;
+    block-size: 1.2rem;
+    padding-inline: 0.3rem;
+    font-size: 0.7rem;
   }
 
   .workspace {
@@ -2008,7 +1770,6 @@ dialog::backdrop {
   .btn-primary,
   .ghost-btn,
   .icon-btn,
-  .cal-cell,
   .cycle-day-pill,
   .choice-card {
     transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
@@ -2021,18 +1782,9 @@ dialog::backdrop {
 
 @media (forced-colors: active) {
   .nav-btn[aria-current="page"],
-  .cal-cell.is-selected,
   .cycle-day-pill.is-active,
   .choice-card:has(> .choice-input:checked) {
     outline: 2px solid Highlight;
     border-color: Highlight;
-  }
-
-  .cal-cell.is-in-cycle {
-    outline: 1px dashed CanvasText;
-  }
-
-  .cal-dot {
-    background: CanvasText;
   }
 }

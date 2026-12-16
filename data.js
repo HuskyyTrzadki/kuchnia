@@ -513,8 +513,8 @@ window.KUCHNIA_DATA = {
     poultry: [
       {
         id: "poultry-chimichurri",
-        title: "Chimichurri & Fajita Skillet",
-        subtitle: "Drób + ryż basmati · Dni bez ciężkich sosów pomidorowych",
+        title: "Chimichurri & Smażony ryż",
+        subtitle: "Drób + ryż basmati · Dzień 1: świeże zioła, Dzień 2: szybki Garlic-Soy Fried Rice",
         basePrep: {
           title: "Baza na 2 dni (robiona w Dniu 1 · 1 garnek + 1 patelnia)",
           steps: [
@@ -548,27 +548,29 @@ window.KUCHNIA_DATA = {
           oliveOilTip: "2 łyżki oliwy EVOO wchodzą już na zimno w chimichurri — na swój talerz możesz dolać jeszcze 0,5–1 łyżkę."
         },
         day2: {
-          title: "Kurczak Fajita z limonką, kolendrą i chłodnym jogurtem",
-          shortTitle: "Kurczak Fajita",
-          image: "assets/images/lunch-poultry-fajita.jpg",
-          time: "10 min",
+          title: "Smażony ryż (Garlic-Soy Fried Rice) z kurczakiem i papryką",
+          shortTitle: "Smażony ryż",
+          image: "assets/images/lunch-poultry-fried-rice.jpg",
+          time: "8 min",
           badge: "Z Marceliną · Baza z lodówki",
-          tagline: "Opalona papryka w paskach, dymne przyprawy, sok z limonki i świeża kolendra z chłodnym jogurtem.",
-          gordonTip: "Paprykę i cebulę wrzuć na mocno rozgrzaną patelnię w cienkich paskach — potrzebują lekkiego przypalenia na brzegach dla naturalnej słodyczy. Kumin i wędzoną paprykę praż 30 sek. na samym końcu przed mięsem, a limonkę i kolendrę dodaj dopiero po zdjęciu z ognia!",
+          tagline: "Zimny ryż basmati z lodówki zamieniony w sypki, złoty smażony ryż z czosnkiem, sosem sojowym, papryką i limonką — zero jogurtu.",
+          gordonTip: "Do smażonego ryżu ZAWSZE używa się schłodzonego ryżu z poprzedniego dnia — świeży robi breję, a zimny z lodówki wychodzi sypki i lekko chrupiący. Sos sojowy wlej na sam brzeg gorącej patelni (lekko się skarmelizuje), a sok z limonki dodaj po zdjęciu z ognia!",
           fromFridge: "Druga połowa usmażonego wczoraj drobiu (~275 g) + druga połowa schłodzonego ryżu basmati",
           ingredientsList: [
-            "2 czerwone papryki (w paski)",
-            "1 czerwona cebula (zamiennik: zwykła cebula żółta)",
-            "1 łyżka oliwy Extra Virgin do smażenia",
-            "1 łyżeczka kuminu, 1 łyżeczka wędzonej papryki (zamiennik: słodka papryka + przyprawa gyros), oregano, chili",
-            "1 świeża limonka (zamiennik: zwykła cytryna) + 1 pęczek świeżej kolendry (zamiennik: natka pietruszki)",
-            "120 g chłodnego jogurtu greckiego 2% (zamiennik: Skyr naturalny)"
+            "1,5 czerwonej papryki (w drobną kostkę)",
+            "1 czerwona cebula (drobno posiekana; zamiennik: zwykła cebula żółta)",
+            "2 ząbki czosnku (drobno posiekane lub starte)",
+            "2 łyżki sosu sojowego o obniżonym sodzie (zamiennik: zwykły sos sojowy — daj o 1/3 mniej + łyżka wody)",
+            "1/2 świeżej limonki (zamiennik: zwykła cytryna)",
+            "1/2 pęczka świeżego szczypiorku (zamiennik: natka pietruszki)",
+            "1 łyżka oliwy Extra Virgin do smażenia (+ opcjonalnie 1 łyżeczka sezamu i szczypta chili)",
+            "Opcjonalnie: 1–2 jajka (wbite z boku patelni i szybko ścięte)"
           ],
           steps: [
-            "Na dużej, bardzo gorącej patelni z 1 łyżką oliwy EVOO smaż paski czerwonej papryki i cebuli przez 4–5 min, aż zmiękną i złapią lekki dymny rumieniec.",
-            "Wsyp kumin, wędzoną paprykę, oregano i chili, przemieszaj 30 sek., po czym wrzuć wczorajszego drobia na 2 min tylko do równomiernego podgrzania.",
-            "Zdejmij patelnię z palnika, wyciśnij sok z całej limonki, wrzuć grubo posiekaną świeżą kolendrę i dopraw solą jodowaną.",
-            "Podaj ze schłodzonym (lub lekko ogrzanym) ryżem basmati, kleksem chłodnego jogurtu greckiego 2% i oliwą na talerz."
+            "Na bardzo gorącej patelni z 1 łyżką oliwy EVOO szybko przesmaż drobno pokrojoną paprykę i cebulę (3 min), na ostatnie 30 sek. dorzuć posiekany czosnek.",
+            "Dorzuć wczorajszego drobia i rozkruszony zimny ryż basmati z lodówki. Smaż na dużym ogniu 3 min, rzadko mieszając, żeby ryż lekko się przyrumienił.",
+            "Opcjonalnie odsuń ryż na bok patelni, wbij 1–2 jajka, szybko zetnij mieszając i połącz z całością.",
+            "Wlej 2 łyżki sosu sojowego po rancie patelni, przemieszaj 30 sek., zdejmij z ognia, skrop sokiem z połowy limonki i posyp posiekanym szczypiorkiem (oraz ew. sezamem/chili)."
           ],
           oliveOilTip: "+ 1–2 łyżki oliwy Extra Virgin wlewane na zimno na mój talerz"
         },
@@ -577,15 +579,15 @@ window.KUCHNIA_DATA = {
           { id: "basmati-rice", qty: 240 },
           { id: "zucchini", qty: 1.5 },
           { id: "parsley", qty: 1 },
-          { id: "red-pepper", qty: 2 },
+          { id: "red-pepper", qty: 1.5 },
           { id: "red-onion", qty: 1 },
-          { id: "garlic", qty: 3 },
+          { id: "garlic", qty: 4 },
           { id: "lemon", qty: 0.5 },
-          { id: "lime", qty: 1 },
-          { id: "cilantro", qty: 1 },
-          { id: "greek-yogurt-2", qty: 120 },
+          { id: "lime", qty: 0.5 },
+          { id: "chives", qty: 0.5 },
+          { id: "soy-sauce", qty: 2 },
           { id: "olive-oil", qty: 6 },
-          { id: "spices", qty: 1, note: "chili, kumin, wędzona papryka, oregano, sól jodowana, pieprz" }
+          { id: "spices", qty: 1, note: "chili, sól jodowana, pieprz" }
         ]
       },
       {
