@@ -23,9 +23,9 @@
 ## 2. Rytm dnia i suplementacja
 - **Rano po przebudzeniu:** szklanka wody ze szczyptą **zwykłej soli jodowanej** + czarna kawa (opcjonalnie 100–200 mg L-teaniny).
 - **11:00 — Śniadanie** (tylko dla mnie, 2–8 min, rotacja A/B):
-  - `eggs-ramsay` — kremowa jajecznica à la Gordon (4 jaja, mrożony szpinak, papryka, pomidorki koktajlowe, zimny jogurt grecki 2% zamiast masła)
-  - `skyr-berry` — Skyr Bowl (330 g Skyru naturalnego, mrożone borówki/maliny, orzechy włoskie, masło orzechowe 100%, mielone siemię lniane, skórka cytryny, cynamon)
-  - `shakshuka-gordon` — szybka szakszuka ziołowa z jogurtem greckim 2%
+  - `eggs-ramsay` — kremowa jajecznica à la Gordon (5 jaj, mrożony szpinak, papryka, pomidorki koktajlowe, 100 g zimnego jogurtu greckiego 2% zamiast masła + 25 g orzechów włoskich)
+  - `skyr-berry` — Skyr Bowl (330 g Skyru naturalnego, mrożone borówki/maliny, 50 g orzechów włoskich, 35 g masła orzechowego 100%, mielone siemię lniane, skórka cytryny, cynamon)
+  - `shakshuka-gordon` — szybka szakszuka ziołowa (5 jaj, 100 g jogurtu greckiego 2%, 25 g orzechów włoskich)
 - **14:00–14:30 (opcjonalnie):** garść orzechów włoskich (~25–30 g) przy spadku energii.
 - **16:15 — Obiad z Marceliną** (blok 2-dniowy w cyklu 4-dniowym: 2 dni drobiu + ryż basmati luzem oraz 2 dni chudej wołowiny <10% tł. + ziemniaki/kasza gryczana; zawsze +1–2 łyżki oliwy Extra Virgin na zimno na mój talerz).
 - **19:00–19:30 — Wieczorny blender (~900 kcal w 3 min):** 500 ml kefiru naturalnego, 75 g płatków owsianych górskich, 45 g WPC/WPI, 35 g pestek dyni, 25 g masła orzechowego 100%, 130 g mrożonych malin lub borówek (+ 10 g kakao 100% w wersji borówkowej), 10 g siemienia lnianego + 5 g kreatyny.

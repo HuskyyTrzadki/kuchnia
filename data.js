@@ -403,37 +403,39 @@ window.KUCHNIA_DATA = {
       badge: "Tylko dla mnie",
       prepTime: "7 min",
       image: "assets/images/breakfast-eggs-ramsay.jpg",
-      tagline: "Aksamitna jak z MasterChefa — zimny start, jogurt 2%, mrożony szpinak, papryka i przypalone pomidorki z 1 patelni.",
+      tagline: "Aksamitna jak z MasterChefa — zimny start, 5 jaj, jogurt 2%, szpinak, papryka i pomidorki z 1 patelni + garść orzechów włoskich.",
       gordonTip: "Najpierw na tej samej patelni odparuj wodę ze szpinaku z papryką i krótko przypal pomidorki, po czym zdejmij wszystko na talerz. Daj patelni 30–60 sek. przestygnąć i wbij jaja na zimny/letni start (30 sek. na małym ogniu / 20 sek. poza ogniem). Sól jodowana i zimny jogurt grecki 2% dopiero po zdjęciu z palnika.",
       ingredientsList: [
-        "4 jaja L",
+        "5 jaja L",
         "1/2 czerwonej papryki (w kostkę)",
         "90 g mrożonego szpinaku w liściach (2–3 kostki; zamiennik: garść świeżego szpinaku baby)",
         "120 g pomidorków koktajlowych (zamiennik: zwykły pomidor)",
-        "1 łyżka oliwy Extra Virgin",
-        "90 g zimnego jogurtu greckiego 2% (zamiennik: Skyr z łyżką wody)",
+        "1,5 łyżki oliwy Extra Virgin",
+        "100 g zimnego jogurtu greckiego 2% (zamiennik: Skyr z łyżką wody)",
         "1/2 pęczka świeżego szczypiorku (drobno cięty nożyczkami)",
+        "25 g orzechów włoskich (garść na dojedzenie obok/po jajecznicy; zamiennik: migdały lub orzechy laskowe)",
         "Opcjonalnie: 1 kromka chleba żytniego na zakwasie (zamiennik: pełnoziarnisty lub pomiń)",
         "Sól jodowana i świeżo mielony pieprz czarny (na sam koniec)"
       ],
       steps: [
         "Na patelnię lub rondelek z kroplą oliwy wrzuć pokrojoną w kostkę 1/2 czerwonej papryki i 2–3 kostki mrożonego szpinaku (ok. 90 g). Smaż ok. 2 min na średnio-mocnym ogniu, aż szpinak się rozmrozi i dokładnie odparuje wodę.",
         "Dorzuć pomidorki koktajlowe i podsmaż jeszcze ~60–90 sek., aż skórka lekko pęknie. Dopraw warzywa szczyptą soli i pieprzu, przełóż na talerz.",
-        "Zdejmij patelnię z ognia na 30–60 sek., żeby lekko przestygła (jajecznica Gordona lubi letni/zimny start). Wlej 1 łyżkę oliwy EVOO i wbij 4 całe jaja L (nie roztrzepuj wcześniej).",
+        "Zdejmij patelnię z ognia na 30–60 sek., żeby lekko przestygła (jajecznica Gordona lubi letni/zimny start). Wlej 1,5 łyżki oliwy EVOO i wbij 5 całych jaj L (nie roztrzepuj wcześniej).",
         "Postaw na małym ogniu i mieszaj non stop silikonową szpatułką, zagarniając dno i ścianki przez 30 sek., po czym zdejmij z palnika na 20 sek. (ciągle mieszając).",
         "Powtórz 3 takie cykle (ok. 3 min), aż powstaną drobne, jedwabiste, lekko wilgotne grudki.",
-        "Zdejmij z ognia, dopiero teraz dopraw solą jodowaną oraz pieprzem i energicznie wmieszaj 90 g ZIMNEGO jogurtu greckiego 2% oraz posiekany szczypiorek.",
-        "Wyłóż na talerz obok ciepłych warzyw (opcjonalnie na grzankę z żytniego zakwasu)."
+        "Zdejmij z ognia, dopiero teraz dopraw solą jodowaną oraz pieprzem i energicznie wmieszaj 100 g ZIMNEGO jogurtu greckiego 2% oraz posiekany szczypiorek.",
+        "Wyłóż na talerz obok ciepłych warzyw (opcjonalnie na grzankę z żytniego zakwasu), a obok lub na koniec dojedz garść orzechów włoskich (25 g)."
       ],
       shopping: [
-        { id: "eggs", qty: 4 },
+        { id: "eggs", qty: 5 },
         { id: "red-pepper", qty: 0.5 },
         { id: "frozen-spinach", qty: 90 },
         { id: "cherry-tomatoes", qty: 120 },
-        { id: "greek-yogurt-2", qty: 90 },
+        { id: "greek-yogurt-2", qty: 100 },
         { id: "chives", qty: 0.5 },
+        { id: "walnuts", qty: 25 },
         { id: "rye-sourdough", qty: 1, note: "opcjonalnie 1 kromka" },
-        { id: "olive-oil", qty: 1 },
+        { id: "olive-oil", qty: 1.5 },
         { id: "spices", qty: 1, note: "sól jodowana, pieprz" }
       ]
     },
@@ -444,27 +446,27 @@ window.KUCHNIA_DATA = {
       badge: "Tylko dla mnie",
       prepTime: "2 min",
       image: "assets/images/breakfast-skyr-bowl.jpg",
-      tagline: "Zero gotowania, ~48 g białka i świeżo starta skórka cytryny, która budzi cały deser.",
+      tagline: "Zero gotowania, ~52 g białka, solidna porcja orzechów włoskich i świeżo starta skórka cytryny.",
       gordonTip: "Świeżo starta żółta skórka cytryny (bez białego albedo!) to ulubiony trik cukierniczy Gordona: uwalnia olejki eteryczne i sprawia, że naturalny skyr bez grama cukru smakuje jak kremowy mus z restauracji.",
       ingredientsList: [
         "330 g Skyru naturalnego (zamiennik: jogurt grecki 2%)",
         "135 g mrożonych borówek lub malin (zamiennik: inne owoce jagodowe/truskawki mrożone)",
-        "30 g orzechów włoskich (zamiennik: migdały lub orzechy laskowe)",
-        "25 g masła orzechowego 100% (zamiennik: pasta migdałowa lub orzeszki)",
+        "50 g orzechów włoskich (zamiennik: migdały lub orzechy laskowe)",
+        "35 g masła orzechowego 100% (zamiennik: pasta migdałowa lub orzeszki)",
         "15 g siemienia lnianego (zamiennik: nasiona chia lub płatki owsiane)",
         "Świeżo starta skórka z 1/2 cytryny + szczypta cynamonu"
       ],
       steps: [
         "Przełóż 330 g Skyru naturalnego do szerokiej miski.",
         "Mrożone owoce przelej na sitku wrzątkiem z czajnika (10 sek.), żeby lekko puściły sok i straciły lodową twardość — ciepłe owoce na zimnym skyrze robią świetny kontrast.",
-        "Ułóż owoce na skyrze, dodaj masło orzechowe 100%, połupane orzechy włoskie i siemię lniane.",
+        "Ułóż owoce na skyrze, dodaj masło orzechowe 100% (35 g), połupane orzechy włoskie (50 g) i siemię lniane.",
         "Zetrzyj na wierzch skórkę z połowy umytej cytryny i oprósz cynamonem."
       ],
       shopping: [
         { id: "skyr", qty: 330 },
         { id: "frozen-blueberries", qty: 135, note: "lub maliny" },
-        { id: "walnuts", qty: 30 },
-        { id: "peanut-butter", qty: 25 },
+        { id: "walnuts", qty: 50 },
+        { id: "peanut-butter", qty: 35 },
         { id: "flaxseed", qty: 15 },
         { id: "lemon", qty: 0.5, note: "tylko starta skórka" },
         { id: "spices", qty: 1, note: "cynamon" }
@@ -477,33 +479,35 @@ window.KUCHNIA_DATA = {
       badge: "Tylko dla mnie",
       prepTime: "8 min",
       image: "assets/images/breakfast-shakshuka.jpg",
-      tagline: "Aromatyczny sos z kuminem i wędzoną papryką kontrowany chłodnym jogurtem greckim 2%.",
+      tagline: "Aromatyczny sos z kuminem i wędzoną papryką, 5 jaj L, chłodny jogurt grecki 2% i garść orzechów włoskich.",
       gordonTip: "Nigdy nie wrzucaj suchych przypraw do mokrego sosu! Podpraż kumin, wędzoną paprykę i chili na gorącej oliwie z czosnkiem przez 30 sekund (blooming) tuż przed wlaniem passaty — uwolnisz pełnię smaku w pół minuty.",
       ingredientsList: [
-        "4 jaja L",
+        "5 jaja L",
         "1/2 czerwonej papryki (w drobną kostkę)",
         "1 ząbek czosnku (posiekany)",
         "200 g gęstej passaty pomidorowej (zamiennik: pomidory krojone z puszki)",
-        "1 łyżka oliwy Extra Virgin",
-        "90 g chłodnego jogurtu greckiego 2% (zamiennik: Skyr z łyżką wody)",
+        "1,5 łyżki oliwy Extra Virgin",
+        "100 g chłodnego jogurtu greckiego 2% (zamiennik: Skyr z łyżką wody)",
         "1/4 pęczka świeżej natki pietruszki (zamiennik: szczypiorek)",
+        "25 g orzechów włoskich (garść obok/po szakszuce; zamiennik: migdały lub orzechy laskowe)",
         "1/2 łyżeczki kuminu (zamiennik: przyprawa gyros/słodka papryka), 1/2 łyżeczki wędzonej papryki, chili, sól jodowana, pieprz"
       ],
       steps: [
-        "Na rozgrzaną patelnię wlej 1 łyżkę oliwy EVOO i smaż pokrojoną czerwoną paprykę przez 2 min.",
+        "Na rozgrzaną patelnię wlej 1,5 łyżki oliwy EVOO i smaż pokrojoną czerwoną paprykę przez 2 min.",
         "Dodaj czosnek, kumin, wędzoną paprykę oraz chili i mieszaj 30 sek., aż przyprawy zaczną intensywnie pachnieć.",
         "Wlej 200 g passaty, dopraw szczyptą soli jodowanej oraz pieprzem i odparuj bez pokrywki ok. 3 min, żeby sos zgęstniał.",
-        "Łyżką zrób w sosie 4 wgłębienia, wbij po jednym jaju L, przykryj patelnię i duś 3–4 min do ścięcia białek przy płynnych żółtkach.",
-        "Zdejmij z ognia, nałóż na wierzch kleksy chłodnego jogurtu greckiego 2%, świeżą natkę i ewentualnie kilka kropel oliwy."
+        "Łyżką zrób w sosie 5 wgłębień, wbij po jednym jaju L, przykryj patelnię i duś 3–4 min do ścięcia białek przy płynnych żółtkach.",
+        "Zdejmij z ognia, nałóż na wierzch 100 g chłodnego jogurtu greckiego 2%, świeżą natkę (i ew. kilka kropel oliwy), a obok lub na koniec dojedz garść orzechów włoskich (25 g)."
       ],
       shopping: [
-        { id: "eggs", qty: 4 },
+        { id: "eggs", qty: 5 },
         { id: "red-pepper", qty: 0.5 },
         { id: "garlic", qty: 1 },
         { id: "passata", qty: 200 },
-        { id: "greek-yogurt-2", qty: 90 },
+        { id: "greek-yogurt-2", qty: 100 },
         { id: "parsley", qty: 0.25 },
-        { id: "olive-oil", qty: 1 },
+        { id: "walnuts", qty: 25 },
+        { id: "olive-oil", qty: 1.5 },
         { id: "spices", qty: 1, note: "kumin, wędzona papryka, chili, sól jodowana, pieprz" }
       ]
     }
