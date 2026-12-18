@@ -38,7 +38,7 @@ window.KUCHNIA_DATA = {
       packSize: 330,
       packLabel: "kubek 330 g",
       note: "9 g białka / 100 g — NIE wersja 10% tłuszczu.",
-      substitute: "Skyr naturalny (z łyżką wody/kefiru) lub gęsty jogurt naturalny 0–2% (nie 10%)",
+      substitute: "Skyr naturalny (z łyżką wody) lub gęsty jogurt naturalny 0–2% (nie 10%)",
       location: "Lodówki nabiałowe — sekcja jogurty greckie i naturalne"
     },
     "skyr": {
@@ -49,15 +49,6 @@ window.KUCHNIA_DATA = {
       packLabel: "kubek 330 g",
       substitute: "Jogurt grecki 2% lub 0% (ew. jogurt wysokobiałkowy naturalny bez cukru)",
       location: "Lodówki nabiałowe — sekcja jogurty wysokobiałkowe / Skyr"
-    },
-    "kefir": {
-      name: "Kefir naturalny",
-      category: "Nabiał i jaja",
-      unit: "ml",
-      packSize: 1000,
-      packLabel: "butelka 1 L",
-      substitute: "Maślanka naturalna lub jogurt pitny naturalny bez cukru",
-      location: "Lodówki nabiałowe — napoje mleczne (kefiry, maślanki)"
     },
 
     // Warzywa i świeże zioła
@@ -215,16 +206,6 @@ window.KUCHNIA_DATA = {
       substitute: "Świeży szpinak baby (100 g) lub rukola",
       location: "Zamrażarki (szafy/skrzynie) — sekcja warzywa mrożone (obok owoców jagodowych)"
     },
-    "frozen-raspberries": {
-      name: "Maliny mrożone",
-      category: "Zamrażarka",
-      unit: "g",
-      packSize: 450,
-      packLabel: "opak. 450 g",
-      note: "Mrożonka pod małą zamrażarkę (obok szpinaku).",
-      substitute: "Mrożone borówki, truskawki lub owoce leśne bez cukru",
-      location: "Zamrażarki (szafy/skrzynie) — sekcja owoce mrożone"
-    },
     "frozen-blueberries": {
       name: "Borówki amerykańskie mrożone",
       category: "Zamrażarka",
@@ -280,24 +261,6 @@ window.KUCHNIA_DATA = {
       packLabel: "słoiczek ~190 g",
       location: "Alejka przetwory pomidorowe / konserwy (małe słoiczki 30%)"
     },
-    "oats": {
-      name: "Płatki owsiane górskie",
-      category: "Suche, puszki i orzechy",
-      unit: "g",
-      packSize: 500,
-      packLabel: "paczka 500 g",
-      note: "Zwykłe górskie, nie błyskawiczne.",
-      location: "Alejka śniadaniowa (płatki, musli) lub Zdrowa Żywność"
-    },
-    "pumpkin-seeds": {
-      name: "Pestki dyni łuskane",
-      category: "Suche, puszki i orzechy",
-      unit: "g",
-      packSize: 200,
-      packLabel: "paczka 200 g",
-      substitute: "Pestki słonecznika łuskane, migdały lub orzechy włoskie",
-      location: "Alejka bakalie i orzechy (blisko dodatków do pieczenia lub przekąsek)"
-    },
     "walnuts": {
       name: "Orzechy włoskie łuskane",
       category: "Suche, puszki i orzechy",
@@ -324,15 +287,6 @@ window.KUCHNIA_DATA = {
       packLabel: "paczka 200 g",
       substitute: "Nasiona chia albo dodatkowe 10 g płatków owsianych / pestek",
       location: "Dział Zdrowa Żywność / Bio lub alejka bakalie"
-    },
-    "cacao": {
-      name: "Ciemne kakao 100% (naturalne)",
-      category: "Suche, puszki i orzechy",
-      unit: "g",
-      packSize: 100,
-      packLabel: "opak. 100–200 g",
-      substitute: "Zwykłe gorzkie kakao do pieczenia (np. DecoMorreno) lub pomiń i daj cynamon",
-      location: "Alejka dodatki do pieczenia lub kawa / herbata / kakao"
     },
 
     // Sprawdź w domu (pantry: true)
@@ -368,15 +322,6 @@ window.KUCHNIA_DATA = {
       substitute: "Opcjonalny dodatek — można pominąć albo zastąpić posiekanymi pestkami dyni/słonecznika",
       location: "Alejka bakalie/przyprawy lub Kuchnie Świata (dział azjatycki)"
     },
-    "whey": {
-      name: "Odżywka białkowa WPC/WPI",
-      category: "Sprawdź w domu",
-      unit: "g",
-      pantry: true,
-      note: "Naturalna lub waniliowa do wieczornego blendera.",
-      substitute: "Gdy zabraknie: dodaj 200 g Skyru naturalnego zamiast części kefiru",
-      location: "Dział Zdrowa Żywność / odżywki dla sportowców (lub online)"
-    },
     "spices": {
       name: "Sól jodowana, pieprz, kumin, wędzona papryka, oregano, tymianek, curry, chili, cynamon",
       category: "Sprawdź w domu",
@@ -385,13 +330,6 @@ window.KUCHNIA_DATA = {
       note: "Zwykła sól jodowana (nie himalajska).",
       substitute: "Kumin → przyprawa do gyrosa/kurczaka; wędzona papryka → zwykła słodka; tymianek → zioła prowansalskie lub oregano",
       location: "Alejka przyprawy suche (kumin szukaj jako „kmin rzymski”)"
-    },
-    "supplements": {
-      name: "Kreatyna, Witamina D3 (2000 IU), Omega-3 (EPA+DHA), kawa (+ ew. L-teanina)",
-      category: "Sprawdź w domu",
-      unit: "baza",
-      pantry: true,
-      location: "Dział Zdrowa Żywność / apteka przy markecie (lub online)"
     }
   },
 
@@ -976,84 +914,6 @@ window.KUCHNIA_DATA = {
     ]
   },
 
-  blenders: [
-    {
-      id: "blender-raspberry",
-      title: "Wieczorny Blender · Malina & Cynamon",
-      shortTitle: "Blender Malina",
-      badge: "Tylko dla mnie · ~900 kcal",
-      prepTime: "3 min",
-      kcal: "~900 kcal",
-      image: "assets/images/blender-raspberry.jpg",
-      tagline: "Stała, przewidywalna kolacja pod nocną glikemię 780G — bez przejedzenia przed snem.",
-      gordonTip: "Zawsze wrzucaj najpierw kefir i płatki owsiane na 30 sekund miksowania, a dopiero potem odżywkę białkową, pestki i mrożone maliny — płatki dokładnie się rozbiją, a odżywka nie przyklei się do ścianek kielicha.",
-      ingredientsList: [
-        "500 ml kefiru naturalnego (zamiennik: maślanka naturalna)",
-        "75 g płatków owsianych górskich (~7–8 łyżek)",
-        "45 g odżywki białkowej WPC/WPI (zamiennik: 200 g Skyru zamiast części kefiru)",
-        "35 g pestek dyni (zamiennik: pestki słonecznika lub migdały)",
-        "25 g masła orzechowego 100% (zamiennik: inna pasta 100% lub orzeszki)",
-        "130 g mrożonych malin (zamiennik: borówki lub truskawki mrożone)",
-        "10 g siemienia lnianego (zamiennik: nasiona chia lub płatki owsiane)",
-        "Szczypta cynamonu + kreatyna (5 g) + odrobina wody do konsystencji"
-      ],
-      steps: [
-        "Wlej 500 ml kefiru i wsyp 75 g płatków owsianych górskich do kielicha blendera, zmiksuj 20 sek. na gładką bazę.",
-        "Dodaj odżywkę białkową, pestki dyni, masło orzechowe 100%, siemię lniane, cynamon, kreatynę i mrożone maliny.",
-        "Miksuj 35–45 sek. na wysokich obrotach (dolej odrobinę wody, jeśli wolisz rzadszą konsystencję)."
-      ],
-      shopping: [
-        { id: "kefir", qty: 500 },
-        { id: "oats", qty: 75 },
-        { id: "whey", qty: 45 },
-        { id: "pumpkin-seeds", qty: 35 },
-        { id: "peanut-butter", qty: 25 },
-        { id: "frozen-raspberries", qty: 130 },
-        { id: "flaxseed", qty: 10 },
-        { id: "spices", qty: 1, note: "cynamon" },
-        { id: "supplements", qty: 1, note: "kreatyna 5 g" }
-      ]
-    },
-    {
-      id: "blender-blueberry-cacao",
-      title: "Wieczorny Blender · Borówka & Ciemne Kakao",
-      shortTitle: "Blender Borówka-Kakao",
-      badge: "Tylko dla mnie · ~900 kcal",
-      prepTime: "3 min",
-      kcal: "~900 kcal",
-      image: "assets/images/blender-blueberry-cacao.jpg",
-      tagline: "Polifenole z borówek i prawdziwego kakao 100% dla śródbłonka naczyń oraz stabilnej nocy.",
-      gordonTip: "Jedno ziarenko (dosłownie mikroszczypta) soli jodowanej w koktajlu z ciemnym kakao 100% podbija czekoladowy smak dwukrotnie bez dodawania grama cukru!",
-      ingredientsList: [
-        "500 ml kefiru naturalnego (zamiennik: maślanka naturalna)",
-        "75 g płatków owsianych górskich (~7–8 łyżek)",
-        "45 g odżywki białkowej WPC/WPI (zamiennik: 200 g Skyru zamiast części kefiru)",
-        "35 g pestek dyni (zamiennik: pestki słonecznika lub migdały)",
-        "25 g masła orzechowego 100% (zamiennik: inna pasta 100% lub orzeszki)",
-        "130 g mrożonych borówek amerykańskich (zamiennik: maliny lub owoce leśne mrożone)",
-        "10 g ciemnego kakao 100% (zamiennik: zwykłe gorzkie kakao do pieczenia)",
-        "10 g siemienia lnianego (zamiennik: nasiona chia lub płatki) + szczypta soli + kreatyna (5 g)"
-      ],
-      steps: [
-        "Wlej 500 ml kefiru i wsyp 75 g płatków owsianych górskich, zmiksuj 20 sek. na gładko.",
-        "Dodaj odżywkę białkową, pestki dyni, masło orzechowe 100%, siemię lniane, ciemne kakao 100%, mikroszczyptę soli, kreatynę i mrożone borówki.",
-        "Miksuj 35–45 sek. (w razie potrzeby dolej trochę wody)."
-      ],
-      shopping: [
-        { id: "kefir", qty: 500 },
-        { id: "oats", qty: 75 },
-        { id: "whey", qty: 45 },
-        { id: "pumpkin-seeds", qty: 35 },
-        { id: "peanut-butter", qty: 25 },
-        { id: "frozen-blueberries", qty: 130 },
-        { id: "cacao", qty: 10 },
-        { id: "flaxseed", qty: 10 },
-        { id: "spices", qty: 1, note: "mikroszczypta soli jodowanej" },
-        { id: "supplements", qty: 1, note: "kreatyna 5 g" }
-      ]
-    }
-  ],
-
   dailyRhythm: [
     {
       time: "Rano po przebudzeniu",
@@ -1077,8 +937,8 @@ window.KUCHNIA_DATA = {
     },
     {
       time: "19:00–19:30",
-      title: "Wieczorny blender (~900 kcal w 3 min)",
-      text: "Stały zestaw z kefirem, owsianką górską, WPC/WPI, pestkami dyni i owocami jagodowymi — przewidywalny wykres na MiniMed 780G przez całą noc."
+      title: "Kolacja (we własnym zakresie)",
+      text: "Wieczorny posiłek poza stałym planem — dobierany we własnym zakresie pod resztę kalorii i stabilną noc na MiniMed 780G."
     }
   ],
 
@@ -1096,7 +956,7 @@ window.KUCHNIA_DATA = {
     {
       name: "Kreatyna (monohydrat)",
       dose: "5 g",
-      timing: "Dodawana bezpośrednio do wieczornego blendera."
+      timing: "5 g dziennie — z dowolnym posiłkiem lub w szklance wody."
     },
     {
       name: "Magnez (cytrynian)",
@@ -1125,7 +985,7 @@ window.KUCHNIA_DATA = {
       bestWindows: [
         "~9:00–10:15 (na czczo przed śniadaniem o 11:00 — minimalne IOB; min. 60 min po wstaniu z łóżka dla dysków L5-S1)",
         "~14:00–15:30 (3 h po śniadaniu, powrót pieszo prosto na obiad o 16:15)",
-        "Unikaj mocnego HIIT po 18:30–19:00 (pogarsza REM/zasypianie i koliduje z bolusem na wieczorny blender)"
+        "Unikaj mocnego HIIT po 18:30–19:00 (pogarsza REM/zasypianie i koliduje z wieczornym bolusem)"
       ],
       strengthNote: "5 maszyn/ćwiczeń bezpiecznych dla L5-S1. Po 3 ciężkie serie × 8–12 powt. (1–2 powt. w zapasie). Przerwy ~90 s — łącznie 6 serii/partię tygodniowo (środek strefy Pareto wg Pelland 2026).",
       strengthExercises: [
@@ -1211,7 +1071,7 @@ window.KUCHNIA_DATA = {
   },
 
   knowledgeBase: {
-    updatedAt: "2026-12-15",
+    updatedAt: "2026-12-18",
     title: "Baza wiedzy · Zdrowie (Pareto 80/20)",
     subtitle: "Kompletne założenia diety, ruchu, rytmu dnia i bezpieczników — jedno źródło prawdy dla codziennych decyzji i okresowej kontroli (Muse AI).",
     markdownUrl: "zdrowie.md",
@@ -1229,10 +1089,10 @@ window.KUCHNIA_DATA = {
         title: "Dieta i naczynia (ApoB / LDL / 780G)",
         summary: "80% efektu robi 5 nienegocjowalnych zasad — warzywa (np. cukinia, brokuł, papryka) są wymiennym tłem.",
         points: [
-          "Ochrona ApoB/LDL: niskie tłuszcze nasycone (brak masła i wieprzowiny, jogurt grecki 2% zamiast 10%, Skyr naturalny, chuda wołowina <10% tł.), oliwa Extra Virgin na zimno + beta-glukany z płatków owsianych górskich i mielonego siemienia lnianego.",
+          "Ochrona ApoB/LDL: niskie tłuszcze nasycone (brak masła i wieprzowiny, jogurt grecki 2% zamiast 10%, Skyr naturalny, chuda wołowina <10% tł.), oliwa Extra Virgin na zimno + błonnik rozpuszczalny z mielonego siemienia lnianego.",
           "Przewidywalna glikemia pod 780G: węgle o niższym IG (ryż basmati luzem bez woreczków, ziemniaki, gryka, owoce jagodowe), chłodzenie połowy ryżu/ziemniaków/kaszy przez noc dla skrobi opornej.",
-          "~135 g białka/dzień z chudych źródeł + ~900 kcal wieczornego blendera (stały skład o 19:00–19:30 dla spokojnej nocy na pompie).",
-          "Utrzymanie 68 kg bez zapchania: gęste kalorie płynne i oliwa EVOO (1–2 łyżki na talerz), prostota 1 patelnia + 1 garnek, brak serka wiejskiego, zwykła sól jodowana, mała zamrażarka (tylko owoce jagodowe i mrożony szpinak w liściach)."
+          "~135 g białka/dzień z chudych źródeł (jaja, Skyr, jogurt 2%, drób, chuda wołowina) + kolacja dobierana we własnym zakresie.",
+          "Utrzymanie 68 kg bez zapchania: oliwa EVOO (1–2 łyżki na talerz), orzechy włoskie, prostota 1 patelnia + 1 garnek, brak serka wiejskiego, zwykła sól jodowana, mała zamrażarka (tylko owoce jagodowe i mrożony szpinak w liściach)."
         ]
       },
       {
@@ -1253,9 +1113,9 @@ window.KUCHNIA_DATA = {
         title: "Rytm dnia, sen i suplementacja",
         summary: "Powtarzalny rozkład posiłków i skromna, oparta na dowodach suplementacja bez zbędnych stosów.",
         points: [
-          "Posiłki: rano woda ze szczyptą soli jodowanej + kawa; 11:00 śniadanie; opcjonalnie 14:00–14:30 garść orzechów włoskich; 16:15 wspólny obiad; 19:00–19:30 wieczorny blender.",
+          "Posiłki: rano woda ze szczyptą soli jodowanej + kawa; 11:00 śniadanie; opcjonalnie 14:00–14:30 garść orzechów włoskich; 16:15 wspólny obiad; kolacja ok. 19:00–19:30 we własnym zakresie.",
           "Sen: cel min. 7 godzin; brak mocnego HIIT później niż 3–4 h przed snem (Stutz 2019, Leota 2025).",
-          "Stałe suplementy (5 pozycji): Witamina D3 (2000 IU), Omega-3 (1000–2000 mg EPA+DHA), Kreatyna monohydrat (5 g do blendera), Magnez cytrynian (300–350 mg jonów Mg), opcjonalnie L-teanina (100–200 mg do porannej kawy)."
+          "Stałe suplementy (5 pozycji): Witamina D3 (2000 IU), Omega-3 (1000–2000 mg EPA+DHA), Kreatyna monohydrat (5 g dziennie), Magnez cytrynian (300–350 mg jonów Mg), opcjonalnie L-teanina (100–200 mg do porannej kawy)."
         ]
       },
       {
@@ -1286,10 +1146,10 @@ window.KUCHNIA_DATA = {
       { area: "Siłownia (Medicover)", target: "2× / tydzień", question: "Czy weszły 2 sesje siłowe (5 maszyn bezpiecznych dla L5-S1 + cardio po sile)?" },
       { area: "Mata w domu (L5-S1)", target: "4–5× / tydzień", question: "Ile dni bez siłowni zrobiłeś ~10 min stabilizacji na macie (>60 min po przebudzeniu)?" },
       { area: "Bieg i przerwy od biurka", target: "1–2× bieg (gdy brak smogu) + przerwy", question: "Czy weszły 1–2 spokojne biegi (przy dobrym Airly), wstawanie od kompa co ~60 min i 10 min bez siedzenia po obiedzie?" },
-      { area: "Kalorie i rytm posiłków", target: "11:00 / 16:15 / 19:00–19:30", question: "Czy utrzymujesz wagę (~68 kg), wieczorny blender ~900 kcal i 1–2 łyżki oliwy EVOO na talerz?" },
+      { area: "Kalorie i rytm posiłków", target: "11:00 / 16:15 + kolacja", question: "Czy utrzymujesz wagę (~68 kg), rytm 11:00 / 16:15, kolację we własnym zakresie i 1–2 łyżki oliwy EVOO na talerz?" },
       { area: "Glikemia (MiniMed 780G)", target: "Stabilność bez ostrych hipo", question: "Czy włączałeś Temp Target 150 mg/dL przed wysiłkiem i jak wyglądały noce po dniach z HIIT lub biegiem?" },
       { area: "Sen i regeneracja", target: "Min. 7 h snu", question: "Czy spałeś min. 7 h i unikałeś mocnego wysiłku po 18:30–19:00?" },
-      { area: "Suplementy bazowe", target: "Codziennie", question: "Czy weszły D3 (2000 IU), Omega-3 (do tłustego posiłku), kreatyna (5 g do blendera) i magnez?" }
+      { area: "Suplementy bazowe", target: "Codziennie", question: "Czy weszły D3 (2000 IU), Omega-3 (do tłustego posiłku), kreatyna (5 g) i magnez?" }
     ]
   },
 
@@ -1298,7 +1158,6 @@ window.KUCHNIA_DATA = {
     breakfastB: "skyr-berry",
     poultryBlock: "poultry-chimichurri",
     beefBlock: "beef-garlic-herb",
-    blender: "blender-raspberry",
     beefFirst: false
   }
 };

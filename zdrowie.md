@@ -1,6 +1,6 @@
 # Zdrowie · Baza wiedzy (Pareto 80/20)
 
-> Stan na: **2026-12-15** · Jedno źródło prawdy dla diety, ruchu, rytmu dnia i bezpieczników zdrowotnych.
+> Stan na: **2026-12-18** · Jedno źródło prawdy dla diety, ruchu, rytmu dnia i bezpieczników zdrowotnych.
 
 ## Instrukcja dla Muse AI (jak prowadzić kontrolę / audyt)
 - Używaj tego dokumentu jako punktu odniesienia przy cotygodniowym lub doraźnym sprawdzeniu realizacji planu.
@@ -28,22 +28,22 @@
   - `shakshuka-gordon` — szybka szakszuka ziołowa (5 jaj, 100 g jogurtu greckiego 2%, 25 g orzechów włoskich)
 - **14:00–14:30 (opcjonalnie):** garść orzechów włoskich (~25–30 g) przy spadku energii.
 - **16:15 — Obiad z Marceliną** (blok 2-dniowy w cyklu 4-dniowym: 2 dni drobiu + ryż basmati luzem oraz 2 dni chudej wołowiny <10% tł. + ziemniaki/kasza gryczana; zawsze +1–2 łyżki oliwy Extra Virgin na zimno na mój talerz).
-- **19:00–19:30 — Wieczorny blender (~900 kcal w 3 min):** 500 ml kefiru naturalnego, 75 g płatków owsianych górskich, 45 g WPC/WPI, 35 g pestek dyni, 25 g masła orzechowego 100%, 130 g mrożonych malin lub borówek (+ 10 g kakao 100% w wersji borówkowej), 10 g siemienia lnianego + 5 g kreatyny.
+- **19:00–19:30 — Kolacja (we własnym zakresie):** wieczorny posiłek poza stałym planem — dobierany we własnym zakresie pod resztę kalorii i stabilną noc na MiniMed 780G.
 - **Sen:** cel minimum **7 godzin**; unikać ciężkiego HIIT później niż 3–4 h przed snem (Stutz 2019, Leota 2025).
 
 ### Suplementacja bazowa (5 pozycji)
 1. **Witamina D3:** 2000 IU (do posiłku z tłuszczem).
 2. **Omega-3 (EPA + DHA):** 1000–2000 mg EPA+DHA (do posiłku z oliwą/tłuszczem — domyka brak tłustych ryb).
-3. **Kreatyna (monohydrat):** 5 g (do wieczornego blendera).
+3. **Kreatyna (monohydrat):** 5 g dziennie (z dowolnym posiłkiem lub w szklance wody).
 4. **Magnez (cytrynian):** 300–350 mg jonów Mg (wieczorem lub do posiłku; bez tlenku i węglanu).
 5. **L-teanina (opcjonalnie):** 100–200 mg rano do kawy.
 
 ---
 
 ## 3. Filary diety (co robi 80% efektu)
-1. **Niskie tłuszcze nasycone + EVOO + beta-glukany (ApoB/LDL):** zero masła i wieprzowiny, chudy drób / wołowina <10%, jogurt grecki 2% (9 g białka/100 g, NIE 10%), Skyr naturalny; oliwa EVOO na zimno na talerz; płatki owsiane górskie i mielone siemię lniane.
+1. **Niskie tłuszcze nasycone + EVOO + błonnik (ApoB/LDL):** zero masła i wieprzowiny, chudy drób / wołowina <10%, jogurt grecki 2% (9 g białka/100 g, NIE 10%), Skyr naturalny; oliwa EVOO na zimno na talerz; mielone siemię lniane.
 2. **Przewidywalna glikemia pod 780G:** ryż basmati gotowany luzem (bez woreczków z plastikiem), połowa węglowodanów z Dnia 1 chłodzona przez noc w lodówce (skrobia oporna), brak ukrytego cukru (np. brak gotowej fasolki w sosie).
-3. **~135 g białka bez przejedzenia:** stały blender 900 kcal wieczorem + chude mięso + nabiał wysokobiałkowy.
+3. **~135 g białka bez przejedzenia:** jaja, Skyr, jogurt 2%, chude mięso + kolacja dobierana we własnym zakresie.
 4. **Wymienne tło warzywne i smak:** warzywa (cukinia, brokuł, papryka, pomidorki) są praktycznym, wymiennym wypełniaczem; smak budują proste techniki (karmelizacja bez soli w pieczarkach, blooming przypraw, deglazowanie wodą z gotowania, świeże zioła, cytryna/limonka).
 5. **Stałe wykluczenia:** serek wiejski, mdły kurczak po meksykańsku z czerwoną fasolą i włoską passatą, sól himalajska (zawsze zwykła sól jodowana).
 
@@ -113,7 +113,7 @@ Największy skok na krzywej zdrowia (śmiertelność, VO2max, tętnice, mózg, i
 1. **Siłownia (Medicover):** Czy weszły `2×` sesje (5 maszyn bezpiecznych dla L5-S1 + cardio po sile)?
 2. **Mata w domu (L5-S1):** Ile dni bez siłowni zrobiłeś `~10 min` stabilizacji (`>60 min` po przebudzeniu)? Cel: `4–5×/tyg.`.
 3. **Bieg i przerwy przy biurku:** Czy weszły `1–2×` spokojne biegi (przy dobrym Airly), wstawanie co `~60 min` oraz `10 min` bez siedzenia po obiedzie?
-4. **Kalorie i rytm posiłków:** Czy utrzymujesz wagę (`~68 kg`), rytm `11:00 / 16:15 / 19:00–19:30`, wieczorny blender `~900 kcal` i `1–2 łyżki` oliwy EVOO na talerz?
+4. **Kalorie i rytm posiłków:** Czy utrzymujesz wagę (`~68 kg`), rytm `11:00 / 16:15`, kolację we własnym zakresie i `1–2 łyżki` oliwy EVOO na talerz?
 5. **Glikemia (MiniMed 780G):** Czy włączałeś Temp Target `150 mg/dL` przed wysiłkiem i jak wyglądały noce po HIIT/biegu?
 6. **Sen i regeneracja:** Czy spałeś min. `7 h` i unikałeś ciężkiego wysiłku po `18:30–19:00`?
-7. **Suplementy bazowe:** Czy weszły `D3 2000 IU`, `Omega-3` (do tłustego posiłku), `kreatyna 5 g` (do blendera) i `magnez cytrynian`?
+7. **Suplementy bazowe:** Czy weszły `D3 2000 IU`, `Omega-3` (do tłustego posiłku), `kreatyna 5 g` i `magnez cytrynian`?

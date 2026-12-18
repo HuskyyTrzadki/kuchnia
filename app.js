@@ -36,10 +36,6 @@
     return DATA.lunchBlocks.beef.find((b) => b.id === id) || DATA.lunchBlocks.beef[0];
   }
 
-  function getBlender(id) {
-    return DATA.blenders.find((b) => b.id === id) || DATA.blenders[0];
-  }
-
   function normalizeSelection(sel) {
     const def = DATA.defaultSelection || {};
     const raw = sel && typeof sel === "object" ? sel : {};
@@ -54,7 +50,6 @@
       breakfastB,
       poultryBlock: getPoultryBlock(raw.poultryBlock || def.poultryBlock).id,
       beefBlock: getBeefBlock(raw.beefBlock || def.beefBlock).id,
-      blender: getBlender(raw.blender || def.blender).id,
       beefFirst: Boolean(raw.beefFirst !== undefined ? raw.beefFirst : def.beefFirst)
     };
   }
@@ -190,15 +185,13 @@
     const lunchBlock = useBeef ? getBeefBlock(sel.beefBlock) : getPoultryBlock(sel.poultryBlock);
     const isBlockDay1 = dayIndex % 2 === 0;
     const lunchDay = isBlockDay1 ? lunchBlock.day1 : lunchBlock.day2;
-    const blender = getBlender(sel.blender);
 
     return {
       breakfast,
       lunchBlock,
       lunchDay,
       isBlockDay1,
-      proteinKind: useBeef ? "beef" : "poultry",
-      blender
+      proteinKind: useBeef ? "beef" : "poultry"
     };
   }
 
@@ -285,14 +278,12 @@
     const bB = getBreakfast(sel.breakfastB);
     const poultry = getPoultryBlock(sel.poultryBlock);
     const beef = getBeefBlock(sel.beefBlock);
-    const blender = getBlender(sel.blender);
 
     const sources = [
       { mult: 2, label: bA.shortTitle || bA.title, items: bA.shopping || [] },
       { mult: 2, label: bB.shortTitle || bB.title, items: bB.shopping || [] },
       { mult: 1, label: poultry.title, items: poultry.shopping || [] },
-      { mult: 1, label: beef.title, items: beef.shopping || [] },
-      { mult: 4, label: blender.shortTitle || blender.title, items: blender.shopping || [] }
+      { mult: 1, label: beef.title, items: beef.shopping || [] }
     ];
 
     const map = new Map();
@@ -894,7 +885,7 @@
           el(
             "p",
             null,
-            "Wybierz 2 śniadania (na zmianę), 1 blok drobiowy (2 dni), 1 blok wołowy (2 dni) i wieczorny blender — bez sztywnych dat."
+            "Wybierz 2 śniadania (na zmianę), 1 blok drobiowy (2 dni) i 1 blok wołowy (2 dni) — bez sztywnych dat. Kolację dobierasz we własnym zakresie."
           )
         ),
         el(
@@ -1140,78 +1131,10 @@
       }
     );
 
-    const blenderCards = DATA.blenders.map((bl) => {
-      const isChecked = bl.id === sel.blender;
-      return el(
-        "label",
-        { className: "choice-card" },
-        el("input", {
-          type: "radio",
-          name: "blender",
-          className: "choice-input",
-          checked: isChecked,
-          onChange: () => {
-            sel.blender = bl.id;
-            renderDietView();
-          }
-        }),
-        el("span", { className: "choice-check", "aria-hidden": "true" }),
-        el("img", {
-          className: "choice-photo",
-          src: bl.image,
-          alt: bl.title,
-          loading: "lazy"
-        }),
-        el(
-          "div",
-          { className: "choice-body" },
-          el("span", { className: "choice-badge" }, "Codziennie wieczorem"),
-          el("h3", null, bl.title),
-          bl.tagline ? el("p", { className: "step-meta" }, bl.tagline) : null,
-          el(
-            "div",
-            { className: "choice-actions" },
-            el("span", { className: "step-meta" }, bl.prepTime || "3 min"),
-            el(
-              "button",
-              {
-                type: "button",
-                className: "preview-btn",
-                style: "margin-inline-start: auto;",
-                onClick: (e) => {
-                  e.stopPropagation();
-                  e.preventDefault();
-                  openRecipeDialog("single", bl);
-                }
-              },
-              "Zobacz przepis"
-            )
-          )
-        )
-      );
-    });
-
-    const stepBlender = el(
-      "section",
-      { className: "planner-step" },
-      el(
-        "div",
-        { className: "step-heading" },
-        el(
-          "div",
-          null,
-          el("h2", null, "4. Wieczorny blender"),
-          el("p", { className: "step-meta" }, "Na wszystkie 4 wieczory zestawu.")
-        )
-      ),
-      el("div", { className: "choice-grid" }, blenderCards)
-    );
-
     const bA = getBreakfast(sel.breakfastA);
     const bB = getBreakfast(sel.breakfastB);
     const pBlock = getPoultryBlock(sel.poultryBlock);
     const bfBlock = getBeefBlock(sel.beefBlock);
-    const blObj = getBlender(sel.blender);
 
     const plannerBar = el(
       "div",
@@ -1225,7 +1148,7 @@
           { className: "step-meta" },
           `${bA.shortTitle || bA.title} / ${bB.shortTitle || bB.title} · ${
             sel.beefFirst ? `${bfBlock.title} → ${pBlock.title}` : `${pBlock.title} → ${bfBlock.title}`
-          } · ${blObj.shortTitle || blObj.title}`
+          }`
         )
       ),
       el(
@@ -1256,7 +1179,6 @@
       header,
       stepBreakfasts,
       sel.beefFirst ? [stepBeef, stepPoultry] : [stepPoultry, stepBeef],
-      stepBlender,
       plannerBar
     );
 
@@ -1343,8 +1265,7 @@
         isLunch: true,
         isBlockDay1: meals.isBlockDay1,
         basePrep: meals.lunchBlock.basePrep
-      }),
-      renderMealCard(`Wieczorny blender · ${meals.blender.kcal || "~900 kcal"}`, meals.blender)
+      })
     );
 
     dom.viewDiet.appendChild(el("div", { className: "diet-shell" }, cycleStrip, feed));
@@ -1431,7 +1352,6 @@
         sel.breakfastB,
         sel.poultryBlock,
         sel.beefBlock,
-        sel.blender,
         sel.beefFirst ? "1" : "0"
       ].join("|")
     );
@@ -1452,19 +1372,29 @@
     if (!rawPlan) return null;
 
     const parts = rawPlan.split("|");
-    if (parts.length < 6) return null;
-    const offset = parts.length >= 7 ? 1 : 0;
-    const [breakfastA, breakfastB, poultryBlock, beefBlock, blender, beefFirstFlag] = parts.slice(
-      offset,
-      offset + 6
-    );
+    if (parts.length < 5) return null;
+
+    let breakfastA;
+    let breakfastB;
+    let poultryBlock;
+    let beefBlock;
+    let beefFirstFlag;
+
+    if (parts.length === 5) {
+      [breakfastA, breakfastB, poultryBlock, beefBlock, beefFirstFlag] = parts;
+    } else {
+      const offset = parts.length >= 7 ? 1 : 0;
+      [breakfastA, breakfastB, poultryBlock, beefBlock, , beefFirstFlag] = parts.slice(
+        offset,
+        offset + 6
+      );
+    }
 
     const selection = normalizeSelection({
       breakfastA,
       breakfastB,
       poultryBlock,
       beefBlock,
-      blender,
       beefFirst: beefFirstFlag === "1"
     });
 
