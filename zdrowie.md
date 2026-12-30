@@ -1,6 +1,6 @@
 # Zdrowie · Baza wiedzy (Pareto 80/20)
 
-> Stan na: **2026-12-18** · Jedno źródło prawdy dla diety, ruchu, rytmu dnia i bezpieczników zdrowotnych.
+> Stan na: **2026-12-30** · Jedno źródło prawdy dla diety, ruchu, rytmu dnia i bezpieczników zdrowotnych.
 
 ## Instrukcja dla Muse AI (jak prowadzić kontrolę / audyt)
 - Używaj tego dokumentu jako punktu odniesienia przy cotygodniowym lub doraźnym sprawdzeniu realizacji planu.
@@ -46,6 +46,14 @@
 3. **~135 g białka bez przejedzenia:** jaja, Skyr, jogurt 2%, chude mięso + kolacja dobierana we własnym zakresie.
 4. **Wymienne tło warzywne i smak:** warzywa (cukinia, brokuł, papryka, pomidorki) są praktycznym, wymiennym wypełniaczem; smak budują proste techniki (karmelizacja bez soli w pieczarkach, blooming przypraw, deglazowanie wodą z gotowania, świeże zioła, cytryna/limonka).
 5. **Stałe wykluczenia:** serek wiejski, mdły kurczak po meksykańsku z czerwoną fasolą i włoską passatą, sól himalajska (zawsze zwykła sól jodowana).
+
+### Doprecyzowania po przeglądzie badań (2026-12-30)
+- **Błonnik: cel ok. 35 g/dzień**, zwiększać stopniowo (siemię lniane, jagody, warzywa, strączki, gryka). W T1D wyższe spożycie, zwłaszcza rozpuszczalnego, wiąże się z niższą śmiertelnością ([EURODIAB](https://pubmed.ncbi.nlm.nih.gov/22526612/), [Reynolds 2020](https://pubmed.ncbi.nlm.nih.gov/32142510/)).
+- **Schłodzony i odgrzany ryż:** niższy szczyt glukozy, ale w T1D więcej hipoglikemii w ciągu 3 h przy standardowej dawce (38% vs 9%, [badanie](https://pubmed.ncbi.nlm.nih.gov/35429987/)). Obserwować CGM i mieć pod ręką szybkie węglowodany; stałą zmianę dawkowania ustalać z diabetologiem.
+- **Brokuł:** krótko na parze zamiast gotowania w wodzie; na gotowany szczypta sproszkowanej gorczycy ([ponad 4× więcej metabolitu sulforafanu](https://pubmed.ncbi.nlm.nih.gov/29806738/)). To dodatek, nie leczenie glikemii.
+- **Kawa:** rano, najlepiej przez filtr papierowy ([Tverdal 2020](https://pubmed.ncbi.nlm.nih.gov/32320635/)).
+- **Zęby i dziąsła:** codzienne czyszczenie przestrzeni międzyzębowych i regularna kontrola; leczenie zapalenia przyzębia obniża HbA1c ([Cochrane 2022](https://pubmed.ncbi.nlm.nih.gov/35420698/)).
+- **Nie wprowadzać:** postów 72 h, berberyny ani octu jako sposobu na glikemię przy T1D.
 
 ---
 

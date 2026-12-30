@@ -2,54 +2,46 @@
 <html lang="pl" data-theme="auto">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Zdrowie">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="theme-color" content="#FAF8F4">
+  <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
   <script>
     try {
-      var saved = JSON.parse(localStorage.getItem("kuchnia_state_v2") || "null");
-      if (saved && (saved.theme === "light" || saved.theme === "dark" || saved.theme === "auto")) {
-        document.documentElement.dataset.theme = saved.theme;
-      }
+      var saved = JSON.parse(localStorage.getItem("kuchnia_prefs") || localStorage.getItem("kuchnia_state_v2") || "null");
+      if (saved && /^(light|dark|auto)$/.test(saved.theme)) document.documentElement.dataset.theme = saved.theme;
     } catch (e) {}
   </script>
-  <title>Zdrowie · Dieta, ruch i baza wiedzy</title>
+  <title>Zdrowie · Dieta, zakupy i ruch</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/icon-512.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="styles.css">
   <script src="data.js" defer></script>
+  <script src="sync.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-title">Zdrowie</span>
-      <span class="brand-sub">Dieta · Ruch · Baza</span>
-    </div>
-
-    <nav class="main-nav" aria-label="Główna nawigacja">
-      <button type="button" class="nav-btn" data-view="diet" aria-current="page">Dieta</button>
-      <button type="button" class="nav-btn" data-view="shopping">Zakupy <span class="nav-badge" id="nav-shopping-badge" hidden></span></button>
-      <button type="button" class="nav-btn" data-view="movement">Ruch</button>
-      <button type="button" class="nav-btn" data-view="knowledge">Baza</button>
-    </nav>
-
-    <div class="topbar-actions">
-      <button type="button" class="ghost-btn" id="btn-rhythm">Rytm i suple</button>
-      <button type="button" class="icon-btn" id="btn-theme" aria-label="Zmień motyw"></button>
-    </div>
+    <span class="brand">Zdrowie</span>
+    <button type="button" class="sync-btn" id="btn-sync" data-status="off"><span id="sync-label">Połącz urządzenia</span></button>
   </header>
 
-  <main class="workspace">
-    <section id="view-diet" class="view-section" data-view-panel="diet"></section>
-    <section id="view-shopping" class="view-section" data-view-panel="shopping" hidden></section>
-    <section id="view-movement" class="view-section" data-view-panel="movement" hidden></section>
-    <section id="view-knowledge" class="view-section" data-view-panel="knowledge" hidden></section>
-  </main>
+  <nav class="main-nav" aria-label="Główna nawigacja">
+    <button type="button" class="nav-btn" data-view="diet"><span>Dieta</span></button>
+    <button type="button" class="nav-btn" data-view="shopping"><span>Zakupy</span><span class="nav-badge" id="nav-badge" hidden></span></button>
+    <button type="button" class="nav-btn" data-view="movement"><span>Ruch</span></button>
+    <button type="button" class="nav-btn" data-view="knowledge"><span>Baza</span></button>
+  </nav>
 
-  <dialog id="dialog-recipe" class="editorial-dialog" closedby="any" aria-labelledby="dialog-recipe-title"></dialog>
-  <dialog id="dialog-rhythm" class="editorial-dialog dialog-compact" closedby="any" aria-labelledby="dialog-rhythm-title"></dialog>
+  <main id="workspace"></main>
+
+  <dialog id="dialog-recipe" class="dialog dialog-wide" closedby="any" aria-labelledby="dialog-recipe-title"></dialog>
+  <dialog id="dialog-info" class="dialog" closedby="any" aria-labelledby="dialog-info-title"></dialog>
 
   <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
 </body>
